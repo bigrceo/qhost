@@ -1,0 +1,260 @@
+{
+  "scannedAt": "2026-09-26T15:16:04.473Z",
+  "ethUsd": 2688.35,
+  "minDepthUsd": 5000,
+  "curveAbsorbsUsd": 9600,
+  "openingFdvUsd": 5000,
+  "addresses": [
+    "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+    "0xc0d6457c16cc70d6790dd43521c899c87ce02f35",
+    "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+    "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+    "0x322f0929c4625ed5bad873c95208d54e1c003b2d",
+    "0x894e1ec2d74ffe5aef8dc8a9e84686accb964f2a",
+    "0xcec185eb182c47d1ba1efc84e6959e18cd620be4",
+    "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+    "0x58ffe4a942d3885baa22d7520691f611ef09e7aa",
+    "0xe93237c50d904957cf27e7b1133b510c669c2e74",
+    "0x329fcaceb9ad6f9580dd5f643fed0646900d043c",
+    "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+    "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
+    "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+    "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+    "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+    "0x12f190a9f9d7d37a250758b26824b97ce941bf54",
+    "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+    "0x8005d266423c7ea827372c9c864491e5786600ea",
+    "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e"
+  ],
+  "openingQuotes": [
+    "6486497358116494336",
+    "6683319899737903104",
+    "14671755421010896896",
+    "14535030720619163648",
+    "13447126205826996224",
+    "26242803996202668032",
+    "5953914",
+    "22223041387187601408",
+    "11035420261055901696",
+    "9679933873169278976",
+    "9609271970284224512",
+    "25662967418397327360",
+    "7898613061436990464",
+    "40670148115687292928",
+    "33081074922627612672",
+    "4610334996991630336",
+    "20038263275396620288",
+    "8841779156566470656",
+    "4226069189577433600",
+    "12431934196504180736"
+  ],
+  "assets": [
+    {
+      "symbol": "SPY",
+      "address": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "decimals": 18,
+      "priceUsd": 770.832,
+      "depth1pctUsd": 1770904,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "6486497358116494336"
+    },
+    {
+      "symbol": "META",
+      "address": "0xc0d6457c16cc70d6790dd43521c899c87ce02f35",
+      "decimals": 18,
+      "priceUsd": 748.1312,
+      "depth1pctUsd": 1506367,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "6683319899737903104"
+    },
+    {
+      "symbol": "AAPL",
+      "address": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+      "decimals": 18,
+      "priceUsd": 340.7908,
+      "depth1pctUsd": 256463,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "14671755421010896896"
+    },
+    {
+      "symbol": "GOOGL",
+      "address": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "decimals": 18,
+      "priceUsd": 343.9965,
+      "depth1pctUsd": 110683,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "14535030720619163648"
+    },
+    {
+      "symbol": "TSLA",
+      "address": "0x322f0929c4625ed5bad873c95208d54e1c003b2d",
+      "decimals": 18,
+      "priceUsd": 371.8267,
+      "depth1pctUsd": 100133,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "13447126205826996224"
+    },
+    {
+      "symbol": "PLTR",
+      "address": "0x894e1ec2d74ffe5aef8dc8a9e84686accb964f2a",
+      "decimals": 18,
+      "priceUsd": 190.5284,
+      "depth1pctUsd": 95964,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "26242803996202668032"
+    },
+    {
+      "symbol": "cbBTC",
+      "address": "0xcec185eb182c47d1ba1efc84e6959e18cd620be4",
+      "decimals": 8,
+      "priceUsd": 83978.3744,
+      "depth1pctUsd": 59406,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "5953914"
+    },
+    {
+      "symbol": "NVDA",
+      "address": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "decimals": 18,
+      "priceUsd": 224.9917,
+      "depth1pctUsd": 47793,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "22223041387187601408"
+    },
+    {
+      "symbol": "TSM",
+      "address": "0x58ffe4a942d3885baa22d7520691f611ef09e7aa",
+      "decimals": 18,
+      "priceUsd": 453.0865,
+      "depth1pctUsd": 29678,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "11035420261055901696"
+    },
+    {
+      "symbol": "MSFT",
+      "address": "0xe93237c50d904957cf27e7b1133b510c669c2e74",
+      "decimals": 18,
+      "priceUsd": 516.5325,
+      "depth1pctUsd": 27117,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "9679933873169278976"
+    },
+    {
+      "symbol": "LMT",
+      "address": "0x329fcaceb9ad6f9580dd5f643fed0646900d043c",
+      "decimals": 18,
+      "priceUsd": 520.3308,
+      "depth1pctUsd": 24265,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "9609271970284224512"
+    },
+    {
+      "symbol": "COIN",
+      "address": "0x6330d8c3178a418788df01a47479c0ce7ccf450b",
+      "decimals": 18,
+      "priceUsd": 194.8333,
+      "depth1pctUsd": 22756,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "25662967418397327360"
+    },
+    {
+      "symbol": "AMD",
+      "address": "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
+      "decimals": 18,
+      "priceUsd": 633.0225,
+      "depth1pctUsd": 21570,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "7898613061436990464"
+    },
+    {
+      "symbol": "INTC",
+      "address": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+      "decimals": 18,
+      "priceUsd": 122.9403,
+      "depth1pctUsd": 18608,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "40670148115687292928"
+    },
+    {
+      "symbol": "USO",
+      "address": "0xa30fa36db767ad9ed3f7a60fc79526fb4d56d344",
+      "decimals": 18,
+      "priceUsd": 151.1438,
+      "depth1pctUsd": 17981,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "33081074922627612672"
+    },
+    {
+      "symbol": "MU",
+      "address": "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+      "decimals": 18,
+      "priceUsd": 1084.5199,
+      "depth1pctUsd": 17037,
+      "ethRouted": true,
+      "thin": false,
+      "openingQuote": "4610334996991630336"
+    },
+    {
+      "symbol": "AMZN",
+      "address": "0x12f190a9f9d7d37a250758b26824b97ce941bf54",
+      "decimals": 18,
+      "priceUsd": 249.5226,
+      "depth1pctUsd": 14990,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "20038263275396620288"
+    },
+    {
+      "symbol": "DELL",
+      "address": "0x941ae714ec6d8130c7b75d67160ca08f1e7d11dd",
+      "decimals": 18,
+      "priceUsd": 565.497,
+      "depth1pctUsd": 12263,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "8841779156566470656"
+    },
+    {
+      "symbol": "LLY",
+      "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+      "decimals": 18,
+      "priceUsd": 1183.1325,
+      "depth1pctUsd": 9690,
+      "ethRouted": false,
+      "thin": false,
+      "openingQuote": "4226069189577433600"
+    },
+    {
+      "symbol": "GLD",
+      "address": "0xc9a981fee1f9dec688bb123ccdecc63d0debfc4e",
+      "decimals": 18,
+      "priceUsd": 402.19,
+      "depth1pctUsd": 7243,
+      "ethRouted": true,
+      "thin": true,
+      "openingQuote": "12431934196504180736"
+    }
+  ],
+  "excluded": [
+    "SNDK",
+    "SHOP",
+    "SNOW",
+    "IBM",
+    "ORCL"
+  ]
+}
