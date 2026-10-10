@@ -3,7 +3,7 @@ import { createPublicClient, http, fallback, parseEther } from "viem";
 import fs from "node:fs";
 import { hopsToAsset } from "../src/lib/route";
 import data from "../src/lib/pair-assets.json";
-const abi = JSON.parse(fs.readFileSync("../contracts/abi/QLauncher.json", "utf8"));
+const abi = JSON.parse(fs.readFileSync(process.env.ABI ?? "../contracts/abi/QLauncher.json", "utf8"));
 const L = process.argv[2] as `0x${string}`; const who = "0x000000000000000000000000000000000000bEEF";
 const c = createPublicClient({ transport: fallback([http("https://rpc.mainnet.chain.robinhood.com"), http("https://robinhood-rpc.publicnode.com")]) });
 let ok = 0, bad = 0;

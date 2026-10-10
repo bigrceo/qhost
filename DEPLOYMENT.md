@@ -10,3 +10,7 @@
 | $QHOST | `0x449d057b556dd73335ab99b390b574e579da8b7e` |
 
 Deploy block: 85339640. Deployer: `0xC7452b241586942D5F2Dd7E1AC2A4C74a0558374` (throwaway, the contracts have no owner).
+
+| QLAUNCHER V2 (live) | `0x6f9Cd0A1D1A607025cEE0D92aD32D296753e1DF5` |
+
+V2: creator share 15 % of each coin's trading fees, split 25 % to the launching wallet and 75 % to the house wallet `0x50aF9BA3696a56be1D88F32D65dB42D7dA68Aa02`. Both fixed at deployment. V1 (`0x2C15…22C8`) stays on chain; coins launched through it pay no creator share.

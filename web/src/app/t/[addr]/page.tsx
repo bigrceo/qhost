@@ -8,6 +8,7 @@ import { Eyebrow } from "@/components/ui/Button";
 import { TokenIcon } from "@/components/app/TokenIcon";
 import { TokenImage } from "@/components/app/TokenImage";
 import { KaratSwap } from "@/components/app/KaratSwap";
+import { CollectFees } from "@/components/q/CollectFees";
 import { RewardReceipt } from "@/components/app/RewardReceipt";
 import { KaratLaunchpadAbi, KaratTokenAbi } from "@/lib/abi";
 import { TradesFeed, SupplySplit } from "@/components/app/TradesFeed";
@@ -173,6 +174,7 @@ export default function TokenPage({ params }: { params: Promise<{ addr: string }
                     <RewardReceipt market={market} />
                   </Reveal>
                   <Reveal delay={0.25}>
+              <CollectFees token={token} />
                     <KaratSwap market={market} />
                   </Reveal>
                 </div>
