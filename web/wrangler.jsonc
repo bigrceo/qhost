@@ -4,6 +4,7 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
   "routes": [
     { "pattern": "qhost.world", "custom_domain": true },
     { "pattern": "www.qhost.world", "custom_domain": true }
