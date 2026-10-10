@@ -59,7 +59,7 @@ export async function GET() {
   }
   const events = await kvJson<Item[]>("watchtower:events", []);
   const items = [...news, ...events].sort((a, b) => b.t - a.t).slice(0, 60);
-  if (!fresh) await kvSet("watchtower:cache", { at: Date.now(), items: news, shift, lastMove, lastMoveAt } satisfies Cache);
+  if (!fresh && news.length) await kvSet("watchtower:cache", { at: Date.now(), items: news, shift, lastMove, lastMoveAt } satisfies Cache);
 
   const target = QDAY_BASELINE + shift * 86400_000;
   return NextResponse.json({ target, shift, lastMove, lastMoveAt, items }, { headers: { "cache-control": "public, max-age=60" } });
