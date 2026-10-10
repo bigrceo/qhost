@@ -10,9 +10,9 @@ import { CHAIN } from "@/lib/chain";
  * Le bouton de swap l'importe d'ici : une seule source pour la couleur.
  */
 export const GOLD_GRADIENT =
-  "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)";
+  "#eceef0";
 export const GOLD_GLOW =
-  "inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px -6px rgba(245,190,9,.45)";
+  "none";
 
 /** Nom lisible pour chaque connecteur wagmi. */
 const LABEL: Record<string, string> = {
@@ -88,7 +88,7 @@ export function ConnectButton({ full = false }: { full?: boolean }) {
         <button
           type="button"
           onClick={() => setMenu((v) => !v)}
-          className={`rounded-full bg-panel-2 px-5 py-3 text-[15px] font-semibold text-ink ring-1 ring-line transition-[box-shadow] hover:ring-white/25 ${full ? "w-full" : ""}`}
+          className={`rounded-[11px] bg-panel-2 px-4 py-2.5 text-[14px] font-medium text-ink ring-1 ring-line transition-[box-shadow] hover:ring-white/25 ${full ? "w-full" : ""}`}
         >
           {shortAddress(w.address)}
         </button>
@@ -125,7 +125,7 @@ export function ConnectButton({ full = false }: { full?: boolean }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`rounded-full py-3.5 text-[15px] font-medium text-black transition-transform hover:scale-[1.02] ${full ? "w-full" : "px-8"}`}
+        className={`rounded-[11px] py-2.5 text-[14px] font-medium text-black transition-transform hover:scale-[1.02] ${full ? "w-full" : "px-5"}`}
         style={{ backgroundImage: GOLD_GRADIENT, boxShadow: GOLD_GLOW }}
       >
         Connect wallet

@@ -1,0 +1,14 @@
+{
+  "name": "qompute-contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "forge test -vv",
+    "vectors": "forge test --match-test test_WriteVectors && npx tsx ts/check-vectors.mjs",
+    "abi": "forge build && forge inspect QVault abi --json > abi/QVault.json && forge inspect QIdentity abi --json > abi/QIdentity.json && forge inspect QBunker abi --json > abi/QBunker.json && node ts/gen-abi.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "viem": "^2.21.0"
+  }
+}

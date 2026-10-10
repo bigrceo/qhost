@@ -1,335 +1,235 @@
 "use client";
-
-import { useMemo, useRef, useState } from "react";
-import { parseUnits } from "viem";
-import { useAccount, useReadContract, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
-import { Reveal } from "@/components/motion/Reveal";
-import { Eyebrow } from "@/components/ui/Button";
-import { TokenIcon } from "@/components/app/TokenIcon";
-import { TokenImage } from "@/components/app/TokenImage";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { decodeEventLog, parseUnits, type Hex } from "viem";
+import { useAccount, useReadContract, useWriteContract, usePublicClient } from "wagmi";
 import { ConnectButton } from "@/components/app/ConnectButton";
+import { TokenImage } from "@/components/app/TokenImage";
 import { KaratLaunchpadAbi, KaratTokenAbi } from "@/lib/abi";
-import { KARAT, UNCONFIGURED, ECONOMICS } from "@/lib/chain";
-import { NAV } from "@/lib/nav";
-import { ORDERED, depthWarning, SCANNED_AT } from "@/lib/pairAssets";
-import { usd } from "@/lib/reward";
+import { KARAT, UNCONFIGURED, ECONOMICS, explorerTx } from "@/lib/chain";
+import { ORDERED, depthWarning } from "@/lib/pairAssets";
+import { Q, Q_READY } from "@/lib/qchain";
+import { QIdentityAbi } from "@/lib/qabi";
+import { ensureKeyring, newVault, identityDraft, adoptDraft, hasKeyring, exportBackup } from "@/lib/keyring";
+import { COPY } from "@/lib/content";
+import { Scramble } from "@/components/q/Scramble";
+import { Hold } from "@/components/q/Hold";
+import { ScoreRing } from "@/components/q/SafestCoins";
+import { QMark } from "@/components/q/Nav";
+
+type Step = "idle" | "approve" | "create" | "identity" | "done" | "error";
 
 export default function LaunchPage() {
   const { address, isConnected } = useAccount();
+  const client = usePublicClient();
   const [name, setName] = useState("");
   const [symbol, setSymbol] = useState("");
+  const [desc, setDesc] = useState("");
+  const [links, setLinks] = useState(false);
+  const [site, setSite] = useState("");
+  const [xUrl, setXUrl] = useState("");
   const [logoURI, setLogoURI] = useState("");
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const [assetAddr, setAssetAddr] = useState(ORDERED[0]?.address ?? "");
+  const [firstBuy, setFirstBuy] = useState("0");
+  const [step, setStep] = useState<Step>("idle");
+  const [err, setErr] = useState("");
+  const [result, setResult] = useState<{ token: Hex; tx: Hex; vaultId: Hex; root: Hex; idTx?: Hex } | null>(null);
+  const nonce = useMemo(() => Math.random().toString(36).slice(2), []);
+  const [kr, setKr] = useState(false);
+  useEffect(() => { setKr(hasKeyring()); }, []);
+
+  const asset = useMemo(() => ORDERED.find((a) => a.address === assetAddr), [assetAddr]);
+  const warning = asset ? depthWarning(asset) : null;
+  const pad = KARAT.launchpad as `0x${string}`;
+  let firstBuyRaw = 0n;
+  try { firstBuyRaw = parseUnits(firstBuy || "0", asset?.decimals ?? 18); } catch { firstBuyRaw = 0n; }
+
+  const allowance = useReadContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "allowance", args: address ? [address, pad] : undefined, query: { enabled: !!address && !UNCONFIGURED } });
+  const needsApprove = firstBuyRaw > 0n && ((allowance.data as bigint | undefined) ?? 0n) < firstBuyRaw;
+  const { writeContractAsync } = useWriteContract();
 
   async function onPick(file?: File) {
-    if (!file) return;
-    setUploadError("");
-    if (!file.type.startsWith("image/")) {
-      setUploadError("That file is not an image.");
-      return;
-    }
+    if (!file) return; setUploadError("");
+    if (!file.type.startsWith("image/")) { setUploadError("Use a PNG, JPG, GIF or WebP picture."); return; }
     setUploading(true);
     try {
       const png = await squarePng(file, 512);
-      const body = new FormData();
-      body.append("file", png, "logo.png");
-      const r = await fetch("/api/upload", { method: "POST", body });
-      const j = await r.json();
+      const body = new FormData(); body.append("file", png, "logo.png");
+      const r = await fetch("/api/upload", { method: "POST", body }); const j = await r.json();
       if (!r.ok || !j.url) throw new Error(j.error || "Upload failed.");
       setLogoURI(j.url);
+    } catch (e) { setUploadError(e instanceof Error ? e.message : "Upload failed."); }
+    finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
+  }
+
+  const ready = isConnected && !UNCONFIGURED && name.trim().length > 0 && symbol.trim().length > 0 && !!asset && !!logoURI;
+
+  async function launch() {
+    if (!ready || !client || !address) return;
+    setErr("");
+    try {
+      // 0. keys first, in this browser: a fresh dev vault and the identity tree
+      const k = ensureKeyring();
+      const draft = identityDraft(k, nonce);
+      const root = draft.tree.root as Hex;
+      const vault = newVault(k, `${symbol.toUpperCase()} dev vault`);
+      // 1. approve the first buy if any
+      if (needsApprove) {
+        setStep("approve");
+        const h = await writeContractAsync({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "approve", args: [pad, firstBuyRaw] });
+        await client.waitForTransactionReceipt({ hash: h });
+      }
+      // 2. the coin + its pool against the stock
+      setStep("create");
+      const meta = desc || site || xUrl ? `${logoURI}#${encodeURIComponent(JSON.stringify({ d: desc, s: site, x: xUrl }))}` : logoURI;
+      const tx = await writeContractAsync({ address: pad, abi: KaratLaunchpadAbi, functionName: "create", args: [name.trim(), symbol.trim().toUpperCase(), meta, assetAddr as `0x${string}`, 20_000, 100_000, firstBuyRaw] });
+      const rc = await client.waitForTransactionReceipt({ hash: tx });
+      let token: Hex | null = null;
+      for (const log of rc.logs) {
+        try { const ev = decodeEventLog({ abi: KaratLaunchpadAbi, data: log.data, topics: log.topics }); if (ev.eventName === "Launched") { token = (ev.args as { token: Hex }).token; break; } } catch { /* other log */ }
+      }
+      if (!token) throw new Error("Launched, but the token address was not found in the receipt. Check the transaction.");
+      adoptDraft(k, nonce, token);
+      // 3. post-quantum identity on chain
+      let idTx: Hex | undefined;
+      if (Q_READY && Q.identity) {
+        setStep("identity");
+        idTx = await writeContractAsync({ address: Q.identity, abi: QIdentityAbi, functionName: "register", args: [token, root] });
+        await client.waitForTransactionReceipt({ hash: idTx });
+      }
+      await fetch("/api/coin", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, vaultId: vault.vaultId, root, pairAsset: assetAddr, creator: address, symbol }) }).catch(() => {});
+      setResult({ token, tx, vaultId: vault.vaultId as Hex, root, idTx });
+      setStep("done");
     } catch (e) {
-      setUploadError(e instanceof Error ? e.message : "Upload failed.");
-    } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
+      setStep("error");
+      setErr(e instanceof Error ? (e.message.split("\n")[0].slice(0, 220)) : "Something went wrong.");
     }
   }
-  const [assetAddr, setAssetAddr] = useState(ORDERED[0]?.address ?? "");
-  const [feePct, setFeePct] = useState(2);
-  const [creatorPct, setCreatorPct] = useState(0);
-  const [firstBuy, setFirstBuy] = useState("0.05");
 
-  const asset = useMemo(
-    () => ORDERED.find((a) => a.address === assetAddr),
-    [assetAddr],
-  );
-  const warning = asset ? depthWarning(asset) : null;
-  const pad = KARAT.launchpad as `0x${string}`;
-
-  let firstBuyRaw = 0n;
-  try {
-    firstBuyRaw = parseUnits(firstBuy || "0", asset?.decimals ?? 18);
-  } catch {
-    firstBuyRaw = 0n;
-  }
-
-  const allowance = useReadContract({
-    address: assetAddr as `0x${string}`,
-    abi: KaratTokenAbi,
-    functionName: "allowance",
-    args: address ? [address, pad] : undefined,
-    query: { enabled: !!address && !UNCONFIGURED },
-  });
-  const approved = ((allowance.data as bigint | undefined) ?? 0n) >= firstBuyRaw && firstBuyRaw > 0n;
-
-  const { writeContract, data: hash, isPending, error } = useWriteContract();
-  const { isLoading: mining, isSuccess } = useWaitForTransactionReceipt({ hash });
-
-  const openingUsd = ECONOMICS.openingFdvUsd;
-  const ready = name.trim() && symbol.trim() && firstBuyRaw > 0n && asset;
+  const score = 35; // dev-vault part, from the first block
 
   return (
-    <>
-      <Header nav={NAV} ctaLabel="Markets" ctaHref="/" ctaVariant="dark" activeHref="/launch" wallet />
-      <main className="relative isolate px-5 pb-24 pt-[130px] sm:pb-32">
-        <div
-          aria-hidden
-          className="gold-glow-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] opacity-50"
-        />
-        <div className="mx-auto max-w-[760px]">
-          <Reveal>
-            <Eyebrow>One transaction</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <h1 className="mt-5 text-[34px] sm:text-[48px] lg:text-[56px]">Launch a token</h1>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <p className="mt-4 max-w-[540px] text-[16px] leading-relaxed text-muted">
-              The whole supply goes into a Uniswap v4 pool the moment you launch, as two
-              positions nobody can take back. You get no allocation: your opening buy is
-              capped at 1% of the supply, like every other buy for the first five minutes.
-            </p>
-          </Reveal>
+    <div className="wrap" style={{ padding: "48px 0 80px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(0, .8fr)", gap: 40, alignItems: "start" }}>
+        <div>
+          <Scramble as="h1" className="h-l" text="launch a coin." />
+          <p className="lede" style={{ marginTop: 16 }}>{COPY.launch.lede}</p>
 
-          <Reveal delay={0.3}>
-            <div className="mt-10 space-y-4 rounded-[24px] bg-panel p-7 sm:p-8">
-              <Field label="Name">
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  maxLength={64}
-                  placeholder="Solid Gold Doge"
-                  className={inputClass}
-                />
-              </Field>
-
-              <Field label="Ticker">
-                <input
-                  value={symbol}
-                  onChange={(e) => setSymbol(e.target.value.toUpperCase())}
-                  maxLength={16}
-                  placeholder="SGDOGE"
-                  className={inputClass}
-                />
-              </Field>
-
-              <Field label="Image">
-                <div
-                  className="flex items-center gap-4"
-                  onDragOver={(e) => e.preventDefault()}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    onPick(e.dataTransfer.files?.[0]);
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => fileRef.current?.click()}
-                    className="shrink-0 rounded-full transition-transform duration-200 hover:scale-[1.04]"
-                    aria-label="Upload an image"
-                  >
-                    <TokenImage uri={logoURI} symbol={symbol || "?"} size={56} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => fileRef.current?.click()}
-                    disabled={uploading}
-                    className="shrink-0 rounded-full bg-white/[.06] px-5 py-3 text-[15px] font-medium text-ink ring-1 ring-inset ring-white/10 transition-transform duration-200 hover:scale-[1.02] disabled:opacity-50"
-                  >
-                    {uploading ? "Uploading…" : logoURI ? "Replace image" : "Upload image"}
-                  </button>
-                  <input
-                    ref={fileRef}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp,image/gif"
-                    className="hidden"
-                    onChange={(e) => onPick(e.target.files?.[0])}
-                  />
+          {step === "done" && result ? (
+            <div className="panel seal" style={{ padding: 28, marginTop: 28 }}>
+              <div className="chip ice">live</div>
+              <h2 className="h-m" style={{ marginTop: 14 }}>${symbol.toUpperCase()} is live. dev vault locked.</h2>
+              <p style={{ color: "var(--ink2)", marginTop: 10 }}>Your coin is trading on Robinhood Chain against {asset?.symbol}, with its dev vault and post-quantum identity on chain.</p>
+              <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 16, display: "grid", gap: 6 }}>
+                <div>token <a href={`/t/${result.token}`} style={{ color: "var(--ink)" }}>{result.token}</a></div>
+                <div>dev vault <span style={{ color: "var(--ice)" }}>{result.vaultId.slice(0, 18)}…</span></div>
+                <div>identity root <span>{result.root.slice(0, 18)}…</span>{result.idTx && <a href={explorerTx(result.idTx)} target="_blank" rel="noreferrer" style={{ marginLeft: 8 }}>tx ↗</a>}</div>
+              </div>
+              <div className="panel2" style={{ padding: 16, marginTop: 18, fontSize: 13, color: "var(--ink2)" }}>
+                <b style={{ color: "var(--a)" }}>Save your vault backup now.</b> The vault key and the identity live only in this browser. Lose them and nobody, including us, can open your vault or sign as this coin.
+                <div style={{ marginTop: 10, display: "flex", gap: 8 }}>
+                  <button className="btn sm" onClick={() => download(`qompute-backup-${symbol.toLowerCase()}.json`, exportBackup(ensureKeyring()))}>Download backup</button>
+                  <Link className="btn sm" href="/bunker">Open the vault page</Link>
                 </div>
-                <input
-                  value={logoURI}
-                  onChange={(e) => setLogoURI(e.target.value.trim())}
-                  maxLength={256}
-                  placeholder="or paste a link: https://..."
-                  className={`${inputClass} mt-3`}
-                />
-                {uploadError && <p className="mt-2 text-[13px] text-red">{uploadError}</p>}
-                <p className="mt-2 text-[12px] text-muted-2">
-                  Upload a PNG, JPEG, WebP or GIF, or drop it on the circle. It is cropped to
-                  a square and hosted for you, and its link is stored on chain with the
-                  token: the first thing anyone sees, here and everywhere the token is
-                  shared.
-                </p>
-              </Field>
-
-              <Field label="Paid in">
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {ORDERED.map((a) => (
-                    <button
-                      key={a.address}
-                      onClick={() => setAssetAddr(a.address)}
-                      className={`flex items-center justify-between gap-3 rounded-[12px] px-4 py-3 text-left transition-transform duration-200 hover:scale-[1.01] ${
-                        assetAddr === a.address
-                          ? "bg-panel-gold ring-1 ring-inset ring-line-gold"
-                          : "bg-black/40 ring-1 ring-inset ring-white/10"
-                      } ${a.thin ? "opacity-70" : ""}`}
-                    >
-                      <span className="flex items-center gap-2">
-                        <TokenIcon symbol={a.symbol} size={20} />
-                        <span className="text-[15px] font-medium text-ink">{a.symbol}</span>
-                      </span>
-                      <span className="text-right">
-                        <span className="block text-[12px] text-muted">
-                          {usd(a.depth1pctUsd)} depth
-                        </span>
-                        {a.thin && (
-                          <span className="block text-[11px] text-orange">thin</span>
-                        )}
-                      </span>
-                    </button>
+              </div>
+              <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
+                <Link className="btn pri" href={`/t/${result.token}`}>Open ${symbol.toUpperCase()} →</Link>
+                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`$${symbol.toUpperCase()} is live on qOMPUTE, the first quantum-resistant launchpad on Robinhood Chain. dev vault locked.\n\nhttps://qompute.online/t/${result.token}`)}`}>Post on X</a>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={(e) => e.preventDefault()} style={{ display: "grid", gap: 20, marginTop: 28 }}>
+              <div
+                className="panel2" style={{ padding: 22, display: "flex", gap: 18, alignItems: "center", cursor: "pointer", border: "1px dashed var(--line2)" }}
+                onClick={() => fileRef.current?.click()} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onPick(e.dataTransfer.files?.[0]); }}
+              >
+                <div style={{ width: 64, height: 64, borderRadius: 12, background: "#0b0c0d", border: "1px solid var(--line2)", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                  {logoURI ? <TokenImage uri={logoURI} symbol={symbol || "?"} size={64} /> : <span className="mono" style={{ color: "var(--mute)" }}>{uploading ? "…" : "img"}</span>}
+                </div>
+                <div><div style={{ fontWeight: 500 }}>Drop a picture</div><div style={{ fontSize: 13, color: "var(--mute)" }}>or click to choose. square works best</div>{uploadError && <div style={{ fontSize: 12, color: "var(--r)", marginTop: 4 }}>{uploadError}</div>}</div>
+                <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => onPick(e.target.files?.[0])} />
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+                <label className="field"><span>Name</span><input className="input" placeholder="Q Day" value={name} maxLength={32} onChange={(e) => setName(e.target.value)} /></label>
+                <label className="field"><span>Ticker</span><div style={{ position: "relative" }}><span className="mono" style={{ position: "absolute", left: 14, top: 13, color: "var(--mute)" }}>$</span><input className="input mono" style={{ paddingLeft: 28 }} placeholder="QDAY" maxLength={10} value={symbol} onChange={(e) => setSymbol(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))} /></div></label>
+              </div>
+              <label className="field"><span>What is it</span><textarea className="input" placeholder="One or two lines people will see on the coin page" value={desc} maxLength={280} onChange={(e) => setDesc(e.target.value)} /></label>
+              <button type="button" className="mono" style={{ textAlign: "left", fontSize: 12.5, color: "var(--mute)" }} onClick={() => setLinks((v) => !v)}>{links ? "−" : "+"} Links (optional)</button>
+              {links && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+                <input className="input" placeholder="https://" value={site} onChange={(e) => setSite(e.target.value)} />
+                <input className="input" placeholder="https://x.com/" value={xUrl} onChange={(e) => setXUrl(e.target.value)} />
+              </div>}
+              <div className="field">
+                <span>Paired against</span>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {ORDERED.slice(0, 10).map((a) => (
+                    <button type="button" key={a.address} className={`chip ${a.address === assetAddr ? "ice" : ""}`} style={{ height: 32, padding: "0 12px", fontSize: 12.5 }} onClick={() => setAssetAddr(a.address)}>{a.symbol}</button>
                   ))}
                 </div>
-                <p className="mt-3 text-[12px] text-muted-2">
-                  Depth is the order size that moves that asset&apos;s price by 1%, measured
-                  from live pools on{" "}
-                  {new Date(SCANNED_AT).toLocaleDateString("en-US", { month: "long", day: "numeric" })}.
-                  It is a first-order estimate and it overstates when liquidity thins out
-                  next to the current price.
-                </p>
-              </Field>
-
-              {warning && (
-                <div className="rounded-[12px] bg-orange/10 p-4 ring-1 ring-inset ring-orange/30">
-                  <p className="text-[13px] leading-relaxed text-orange-2">{warning}</p>
+                {warning && <div className="mono" style={{ fontSize: 11.5, color: "var(--a)" }}>{warning}</div>}
+              </div>
+              <div className="field">
+                <span>First buy</span>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {["0", "0.05", "0.25", "1", "5"].map((v) => (
+                    <button type="button" key={v} className={`chip ${firstBuy === v ? "ice" : ""}`} style={{ height: 32, padding: "0 12px", fontSize: 12.5 }} onClick={() => setFirstBuy(v)}>{v === "0" ? "none" : `${v} ${asset?.symbol ?? ""}`}</button>
+                  ))}
                 </div>
-              )}
-
-              <Field label={`Trading fee: ${feePct.toFixed(1)}%`}>
-                <input
-                  type="range"
-                  min={ECONOMICS.minFeePips / 10_000}
-                  max={ECONOMICS.maxFeePips / 10_000}
-                  step={0.1}
-                  value={feePct}
-                  onChange={(e) => setFeePct(Number(e.target.value))}
-                  className="w-full accent-[#f5be09]"
-                />
-              </Field>
-
-              <Field label={`Your share of every fee: ${creatorPct.toFixed(0)}%`}>
-                <input
-                  type="range"
-                  min={0}
-                  max={ECONOMICS.maxCreatorSharePips / 10_000}
-                  step={1}
-                  value={creatorPct}
-                  onChange={(e) => setCreatorPct(Number(e.target.value))}
-                  className="w-full accent-[#f5be09]"
-                />
-                <p className="mt-2 text-[12px] text-muted-2">
-                  Taken out of the holders&apos; {ECONOMICS.holderSharePips / 10_000} points.
-                  At {creatorPct}% : holders{" "}
-                  {ECONOMICS.holderSharePips / 10_000 - creatorPct}%, you {creatorPct}%,
-                  protocol 30%.
-                </p>
-              </Field>
-
-              <Field label={`Opening buy (${asset?.symbol ?? ""})`}>
-                <input
-                  value={firstBuy}
-                  onChange={(e) => setFirstBuy(e.target.value)}
-                  inputMode="decimal"
-                  className={inputClass}
-                />
-                <p className="mt-2 text-[12px] text-muted-2">
-                  The token opens at a fixed {usd(openingUsd)} valuation, denominated in{" "}
-                  {asset?.symbol} at launch. Your opening buy pays the base fee, not the
-                  launch tax, but it is capped at 1% of the supply like anyone else&apos;s.
-                </p>
-              </Field>
-
-              {!isConnected ? (
-                <ConnectButton full />
-              ) : UNCONFIGURED ? (
-                <p className="text-[14px] text-muted">No deployment configured.</p>
-              ) : (
-                <div className="space-y-2">
-                  {!approved && (
-                    <button
-                      onClick={() =>
-                        writeContract({
-                          address: assetAddr as `0x${string}`,
-                          abi: KaratTokenAbi,
-                          functionName: "approve",
-                          args: [pad, firstBuyRaw],
-                        })
-                      }
-                      className="w-full rounded-full bg-white/[.06] px-6 py-3 text-[15px] font-medium text-ink ring-1 ring-inset ring-white/10 transition-transform duration-200 hover:scale-[1.01]"
-                    >
-                      1. Approve {asset?.symbol}
-                    </button>
-                  )}
-                  <button
-                    disabled={!ready || !approved || isPending || mining}
-                    onClick={() =>
-                      writeContract({
-                        address: pad,
-                        abi: KaratLaunchpadAbi,
-                        functionName: "create",
-                        args: [
-                          name,
-                          symbol,
-                          logoURI,
-                          assetAddr as `0x${string}`,
-                          Math.round(feePct * 10_000),
-                          Math.round(creatorPct * 10_000),
-                          firstBuyRaw,
-                        ],
-                      })
-                    }
-                    className="w-full rounded-full px-6 py-3 text-[15px] font-medium text-black transition-transform duration-200 hover:scale-[1.01] disabled:opacity-40"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
-                    }}
-                  >
-                    {isPending || mining ? "Launching…" : approved ? "2. Launch" : "Launch"}
-                  </button>
+              </div>
+              <div style={{ marginTop: 6 }}>
+                {!isConnected ? <ConnectButton full /> : (
+                  <Hold
+                    label={step === "idle" || step === "error" ? (needsApprove ? "Hold to approve + launch" : "Hold to launch") : step === "approve" ? "approving the first buy…" : step === "create" ? "creating the coin and its pool…" : "writing the identity root…"}
+                    holdLabel="keep holding…"
+                    disabled={!ready || (step !== "idle" && step !== "error")}
+                    onDone={launch}
+                  />
+                )}
+                <div className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 10 }}>
+                  Network fees only. Pool fee 2 %, 10 % of it to you as creator, the rest to holders in {asset?.symbol ?? "the stock"}. Opening valuation ${ECONOMICS.openingFdvUsd.toLocaleString("en-US")}.
+                  {!kr && " A fresh vault key is made in this browser when you launch."}
                 </div>
-              )}
-
-              {error && (
-                <p className="text-[13px] leading-relaxed text-red">
-                  {error.message.includes("FirstBuyTooLarge")
-                    ? "That opening buy would take more than 1% of the supply. Lower it."
-                    : "The chain refused this launch. Check the fields and your balance."}
-                </p>
-              )}
-              {isSuccess && <p className="text-[13px] text-green">Launched.</p>}
-            </div>
-          </Reveal>
+                {err && <div style={{ color: "var(--r)", fontSize: 13, marginTop: 10 }}>{err}</div>}
+                {UNCONFIGURED && <div style={{ color: "var(--a)", fontSize: 13, marginTop: 10 }}>No launchpad deployment configured.</div>}
+              </div>
+            </form>
+          )}
         </div>
-      </main>
-      <Footer bare />
-    </>
+
+        <aside style={{ display: "grid", gap: 16, position: "sticky", top: 76 }}>
+          <div className="panel" style={{ padding: 22 }}>
+            <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
+              <div style={{ width: 48, height: 48, borderRadius: 12, overflow: "hidden", background: "#0b0c0d", border: "1px solid var(--line2)", display: "grid", placeItems: "center" }}>{logoURI ? <TokenImage uri={logoURI} symbol={symbol || "?"} size={48} /> : <QMark size={22} />}</div>
+              <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontWeight: 500 }}>{name || "Your coin"}</div><div className="mono" style={{ fontSize: 12, color: "var(--mute)" }}>${symbol || "TICKER"} · vs {asset?.symbol ?? "—"}</div></div>
+              <ScoreRing n={score} />
+            </div>
+            <p style={{ fontSize: 13, color: "var(--ink2)", margin: "14px 0 0" }}>{COPY.launch.scoreNote}</p>
+          </div>
+          <div className="panel" style={{ padding: 22 }}>
+            <div className="label" style={{ marginBottom: 14 }}>ships with your coin</div>
+            <div style={{ display: "grid", gap: 14 }}>
+              {COPY.launch.ships.map((s, i) => (
+                <div key={s.t} style={{ display: "grid", gridTemplateColumns: "28px 1fr", gap: 12 }}>
+                  <span className="ico" style={{ width: 28, height: 28, fontSize: 10 }}>{["◎", "▣", "⌘"][i]}</span>
+                  <div><div style={{ fontSize: 14, fontWeight: 500 }}>{s.t}</div><div style={{ fontSize: 12.5, color: "var(--mute)" }}>{s.p}</div></div>
+                </div>
+              ))}
+            </div>
+            <div className="chip" style={{ marginTop: 16 }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/robinhood.svg" alt="" /> Robinhood Chain · Karat pools</div>
+          </div>
+        </aside>
+      </div>
+    </div>
   );
 }
 
-/** Recadre au centre en carré et réduit à `size` px, en PNG. */
+function download(name: string, text: string) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click();
+}
+
 async function squarePng(file: File, size: number): Promise<Blob> {
   const bmp = await createImageBitmap(file);
   const side = Math.min(bmp.width, bmp.height);
@@ -340,19 +240,5 @@ async function squarePng(file: File, size: number): Promise<Blob> {
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, canvas.width, canvas.height);
   bmp.close();
-  return new Promise((res, rej) =>
-    canvas.toBlob((b) => (b ? res(b) : rej(new Error("Could not encode the image."))), "image/png"),
-  );
-}
-
-const inputClass =
-  "w-full rounded-[12px] bg-black/40 px-4 py-3 text-[16px] text-ink ring-1 ring-inset ring-white/10 outline-none focus:ring-accent/40";
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="block text-[13px] font-medium text-muted">{label}</label>
-      <div className="mt-2">{children}</div>
-    </div>
-  );
+  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("Could not encode the image."))), "image/png"));
 }
