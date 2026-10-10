@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { decodeEventLog, parseUnits, type Hex } from "viem";
-import { useAccount, useReadContract, useWriteContract, usePublicClient } from "wagmi";
+import { decodeEventLog, parseEther, parseUnits, type Hex } from "viem";
+import { useAccount, useBalance, useReadContract, useWriteContract, usePublicClient } from "wagmi";
 import { ConnectButton } from "@/components/app/ConnectButton";
 import { TokenImage } from "@/components/app/TokenImage";
-import { KaratLaunchpadAbi, KaratTokenAbi } from "@/lib/abi";
+import { KaratLaunchpadAbi, KaratRouterAbi, KaratTokenAbi } from "@/lib/abi";
+import { hopsToAsset } from "@/lib/route";
 import { KARAT, UNCONFIGURED, ECONOMICS, explorerTx } from "@/lib/chain";
-import { ORDERED, depthWarning } from "@/lib/pairAssets";
+import { ORDERED, depthWarning, ETH_USD } from "@/lib/pairAssets";
 import { Q, Q_READY } from "@/lib/qchain";
 import { QIdentityAbi } from "@/lib/qabi";
 import { ensureKeyring, newVault, identityDraft, adoptDraft, hasKeyring, exportBackup } from "@/lib/keyring";
@@ -17,7 +18,7 @@ import { Hold } from "@/components/q/Hold";
 import { ScoreRing } from "@/components/q/SafestCoins";
 import { QMark } from "@/components/q/Nav";
 
-type Step = "idle" | "approve" | "create" | "identity" | "done" | "error";
+type Step = "idle" | "swap" | "approve" | "create" | "identity" | "done" | "error";
 
 export default function LaunchPage() {
   const { address, isConnected } = useAccount();
@@ -50,6 +51,11 @@ export default function LaunchPage() {
   try { firstBuyRaw = parseUnits(firstBuy, asset?.decimals ?? 18); } catch { firstBuyRaw = 0n; }
   const assetBal = useReadContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "balanceOf", args: address ? [address] : undefined, query: { enabled: !!address && !UNCONFIGURED, refetchInterval: 15_000 } });
   const hasFunds = ((assetBal.data as bigint | undefined) ?? 0n) >= firstBuyRaw && firstBuyRaw > 0n;
+  // no stock in the wallet? pay the opening buy in ETH: we swap it into the paired asset first
+  const ethIn = parseEther(((buyUsd * 1.12) / ETH_USD).toFixed(8));
+  const ethBal = useBalance({ address, query: { enabled: !!address, refetchInterval: 15_000 } });
+  const hasEth = (ethBal.data?.value ?? 0n) >= ethIn + parseEther("0.0003");
+  const canPay = hasFunds || hasEth;
 
   const allowance = useReadContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "allowance", args: address ? [address, pad] : undefined, query: { enabled: !!address && !UNCONFIGURED } });
   const needsApprove = firstBuyRaw > 0n && ((allowance.data as bigint | undefined) ?? 0n) < firstBuyRaw;
@@ -69,7 +75,7 @@ export default function LaunchPage() {
     finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
   }
 
-  const ready = isConnected && !UNCONFIGURED && name.trim().length > 0 && symbol.trim().length > 0 && !!asset && !!logoURI && hasFunds;
+  const ready = isConnected && !UNCONFIGURED && name.trim().length > 0 && symbol.trim().length > 0 && !!asset && !!logoURI && canPay;
 
   async function launch() {
     if (!ready || !client || !address) return;
@@ -80,16 +86,29 @@ export default function LaunchPage() {
       const draft = identityDraft(k, nonce);
       const root = draft.tree.root as Hex;
       const vault = newVault(k, `${symbol.toUpperCase()} dev vault`);
-      // 1. approve the first buy if any
-      if (needsApprove) {
+      // 1. opening buy funds: use the stock already held, or swap ETH into it
+      let buyRaw = firstBuyRaw;
+      if (!hasFunds) {
+        setStep("swap");
+        const path = hopsToAsset(assetAddr);
+        if (!path.length) throw new Error(`No ETH route to ${asset?.symbol}. Pick another stock.`);
+        const sh = await writeContractAsync({ address: KARAT.router as `0x${string}`, abi: KaratRouterAbi, functionName: "swapExactInput", args: [path as never, ethIn, 0n, address], value: ethIn });
+        await client.waitForTransactionReceipt({ hash: sh });
+        const got = await client.readContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "balanceOf", args: [address] });
+        if (got === 0n) throw new Error("The ETH swap returned nothing. Try another stock.");
+        if (got < buyRaw) buyRaw = got;
+      }
+      // 2. approve the opening buy
+      const allowed = await client.readContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "allowance", args: [address, pad] });
+      if (allowed < buyRaw) {
         setStep("approve");
-        const h = await writeContractAsync({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "approve", args: [pad, firstBuyRaw] });
+        const h = await writeContractAsync({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "approve", args: [pad, buyRaw] });
         await client.waitForTransactionReceipt({ hash: h });
       }
       // 2. the coin + its pool against the stock
       setStep("create");
       const meta = desc || site || xUrl ? `${logoURI}#${encodeURIComponent(JSON.stringify({ d: desc, s: site, x: xUrl }))}` : logoURI;
-      const tx = await writeContractAsync({ address: pad, abi: KaratLaunchpadAbi, functionName: "create", args: [name.trim(), symbol.trim().toUpperCase(), meta, assetAddr as `0x${string}`, 20_000, 100_000, firstBuyRaw] });
+      const tx = await writeContractAsync({ address: pad, abi: KaratLaunchpadAbi, functionName: "create", args: [name.trim(), symbol.trim().toUpperCase(), meta, assetAddr as `0x${string}`, 20_000, 100_000, buyRaw] });
       const rc = await client.waitForTransactionReceipt({ hash: tx });
       let token: Hex | null = null;
       for (const log of rc.logs) {
@@ -176,22 +195,24 @@ export default function LaunchPage() {
                 {warning && <div className="mono" style={{ fontSize: 11.5, color: "var(--a)" }}>{warning}</div>}
               </div>
               <div className="field">
-                <span>Opening buy, paid in {asset?.symbol}</span>
+                <span>Opening buy</span>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {[2, 10, 25, 40].map((v) => (
                     <button type="button" key={v} className={`chip ${buyUsd === v ? "ice" : ""}`} style={{ height: 32, padding: "0 12px", fontSize: 12.5 }} onClick={() => setBuyUsd(v)}>${v} · {asset ? (v / asset.priceUsd).toFixed(4) : "0"} {asset?.symbol}</button>
                   ))}
                 </div>
-                <div className="mono" style={{ fontSize: 11.5, color: isConnected && !hasFunds ? "var(--a)" : "var(--mute)" }}>
-                  {isConnected && !hasFunds
-                    ? `this wallet needs ${firstBuy} ${asset?.symbol} (about $${buyUsd}) for the opening buy. every pool opens with a first buy in its paired stock.`
-                    : `every pool opens with a first buy in its paired stock, capped at 1 % of supply.`}
+                <div className="mono" style={{ fontSize: 11.5, color: isConnected && !canPay ? "var(--a)" : "var(--mute)" }}>
+                  {isConnected && !canPay
+                    ? `this wallet needs about $${Math.ceil(buyUsd * 1.12)} of ETH (or ${firstBuy} ${asset?.symbol}) for the opening buy.`
+                    : isConnected && !hasFunds
+                      ? `paid in ETH: we swap about $${Math.ceil(buyUsd * 1.12)} of ETH into ${asset?.symbol} for you, then open the pool.`
+                      : `every pool opens with a first buy in its paired stock, capped at 1 % of supply. pay it in ETH or in the stock.`}
                 </div>
               </div>
               <div style={{ marginTop: 6 }}>
                 {!isConnected ? <ConnectButton full /> : (
                   <Hold
-                    label={step === "idle" || step === "error" ? (!logoURI ? "Add a picture to launch" : !name.trim() || !symbol.trim() ? "Name and ticker first" : !hasFunds ? `You need ${asset?.symbol} for the opening buy` : needsApprove ? "Hold to approve + launch" : "Hold to launch") : step === "approve" ? "approving the first buy…" : step === "create" ? "creating the coin and its pool…" : "writing the identity root…"}
+                    label={step === "idle" || step === "error" ? (!logoURI ? "Add a picture to launch" : !name.trim() || !symbol.trim() ? "Name and ticker first" : !canPay ? "Not enough ETH for the opening buy" : "Hold to launch") : step === "swap" ? `swapping ETH into ${asset?.symbol}…` : step === "approve" ? "approving the first buy…" : step === "create" ? "creating the coin and its pool…" : "writing the identity root…"}
                     holdLabel="keep holding…"
                     disabled={!ready || (step !== "idle" && step !== "error")}
                     onDone={launch}
