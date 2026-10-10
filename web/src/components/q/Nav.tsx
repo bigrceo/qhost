@@ -46,8 +46,7 @@ export function Footer() {
           <QMark size={20} />
           <span style={{ fontWeight: 700 }}>qHOST</span>
           <span className="onchain" style={{ marginLeft: 10 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/robinhood.svg" alt="" /> on Robinhood Chain
+            on Robinhood Chain
           </span>
         </div>
         <nav style={{ display: "flex", gap: 18, fontSize: 13, color: "var(--mute)" }}>

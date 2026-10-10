@@ -26,8 +26,7 @@ export function Hero() {
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
           <div className="onchain">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/robinhood.svg" alt="" /> on Robinhood Chain
+            on Robinhood Chain
           </div>
         </div>
         <div>

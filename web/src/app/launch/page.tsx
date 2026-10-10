@@ -218,7 +218,7 @@ export default function LaunchPage() {
                 </div>
               ))}
             </div>
-            <div className="onchain" style={{ marginTop: 16 }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/robinhood.svg" alt="" /> on Robinhood Chain</div>
+            <div className="onchain" style={{ marginTop: 16 }}>on Robinhood Chain</div>
           </div>
         </aside>
       </div>
