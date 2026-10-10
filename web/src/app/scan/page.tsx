@@ -22,7 +22,7 @@ export default function ScanPage() {
     if (!isAddress(a)) { setErr("That is not a Robinhood Chain address."); return; }
     setBusy(true);
     try {
-      const r = await fetch(`/api/scan/${a}`); const j = await r.json();
+      const r = await fetch(`/api/scan/${a}`); const j = await r.json().catch(() => ({ error: "The chain did not answer in time. Try again in a few seconds." }));
       if (!r.ok) throw new Error(j.error || "The request took too long. Please try again.");
       setRes(j);
       if (j.totalUsd > 10_000 && j.score >= 60) fetch("/api/log", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "ALRT", text: `scanned a wallet holding $${Math.round(j.totalUsd).toLocaleString("en-US")}: ${j.score}/100 exposed, no vault` }) }).catch(() => {});

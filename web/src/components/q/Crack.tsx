@@ -21,13 +21,15 @@ function add(a: Pt, b: Pt): Pt {
 function mul(k: number, g: Pt): Pt { let r: Pt = null, q = g; while (k > 0) { if (k & 1) r = add(r, q); q = add(q, q); k >>= 1; } return r; }
 function findG(): Pt { for (let x = 1; x < P; x++) { const rhs = mod(x * x * x + 7); for (let y = 1; y < P; y++) if (mod(y * y) === rhs) return [x, y]; } return null; }
 const G = findG();
+/** order of G: the private key is picked below it, so the walk recovers exactly that key */
+const ORDER = (() => { let q: Pt = G, n = 1; while (q && n < 30000) { q = add(q, G); n++; } return n; })();
 
 export function Crack() {
   const [priv, setPriv] = useState<number | null>(null);
   const [pub, setPub] = useState<Pt>(null);
   const [found, setFound] = useState<{ k: number; ms: number; steps: number } | null>(null);
   const [running, setRunning] = useState(false);
-  function make() { const k = 2 + Math.floor(Math.random() * 9000); setPriv(k); setPub(mul(k, G)); setFound(null); }
+  function make() { const k = 2 + Math.floor(Math.random() * Math.max(2, Math.min(9000, ORDER - 3))); setPriv(k); setPub(mul(k, G)); setFound(null); }
   function crack() {
     if (!pub) return; setRunning(true);
     setTimeout(() => {

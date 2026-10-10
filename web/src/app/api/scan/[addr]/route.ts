@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createPublicClient, http, formatEther, isAddress, getAddress } from "viem";
+import { createPublicClient, http, fallback, formatEther, isAddress, getAddress } from "viem";
 import { CHAIN } from "@/lib/chain";
 import { ETH_USD, PAIR_ASSETS } from "@/lib/pairAssets";
 import { kvIncr } from "@/lib/kv";
@@ -35,8 +35,10 @@ export async function GET(_: Request, { params }: { params: Promise<{ addr: stri
   const { addr } = await params;
   if (!isAddress(addr)) return NextResponse.json({ error: "Not a Robinhood Chain address." }, { status: 400 });
   const address = getAddress(addr);
-  const client = createPublicClient({ transport: http(CHAIN.rpcUrl) });
-
+  // one batched JSON-RPC request per endpoint, two endpoints: a busy RPC can't take the scan down
+  const opts = { batch: { wait: 12 }, retryCount: 2, retryDelay: 250, timeout: 12_000 } as const;
+  const client = createPublicClient({ transport: fallback([http("https://robinhood-rpc.publicnode.com", opts), http(CHAIN.rpcUrl, opts)]) });
+  try {
   const [bal, nonce, code, info, txs] = await Promise.all([
     client.getBalance({ address }),
     client.getTransactionCount({ address }),
@@ -65,11 +67,14 @@ export async function GET(_: Request, { params }: { params: Promise<{ addr: stri
   const keyPublic = nonce > 0;
   const s = isContract ? 0 : score(ethUsd + tokensUsd, ageDays, nonce, held.length, keyPublic);
 
-  const n = await kvIncr("stats:scanned");
+  const n = await kvIncr("stats:scanned").catch(() => 0);
   return NextResponse.json({
     address, isContract, eth, ethUsd, held, tokensUsd, totalUsd: ethUsd + tokensUsd,
     nonce, keyPublic, firstSigned, ageDays: Math.round(ageDays), txSample: items.length,
     creationTx: info?.creation_tx_hash ?? null, score: s, scanned: n,
     verdict: isContract ? "contract" : !keyPublic ? "key not yet public" : s >= 70 ? "exposed" : s >= 35 ? "partly exposed" : "low exposure",
   }, { headers: { "cache-control": "no-store" } });
+  } catch {
+    return NextResponse.json({ error: "The chain did not answer in time. Try again in a few seconds." }, { status: 503 });
+  }
 }
