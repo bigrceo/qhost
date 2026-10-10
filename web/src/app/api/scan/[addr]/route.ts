@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { createPublicClient, http, fallback, formatEther, isAddress, getAddress } from "viem";
+import { formatEther, isAddress, getAddress } from "viem";
+import { serverClient } from "@/lib/qrpc";
 import { CHAIN } from "@/lib/chain";
 import { ETH_USD, PAIR_ASSETS } from "@/lib/pairAssets";
 import { kvIncr } from "@/lib/kv";
@@ -35,9 +36,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ addr: stri
   const { addr } = await params;
   if (!isAddress(addr)) return NextResponse.json({ error: "Not a Robinhood Chain address." }, { status: 400 });
   const address = getAddress(addr);
-  // one batched JSON-RPC request per endpoint, two endpoints: a busy RPC can't take the scan down
-  const opts = { batch: { wait: 12 }, retryCount: 2, retryDelay: 250, timeout: 12_000 } as const;
-  const client = createPublicClient({ transport: fallback([http("https://robinhood-rpc.publicnode.com", opts), http(CHAIN.rpcUrl, opts)]) });
+  const client = serverClient();
   try {
   const [bal, nonce, code, info, txs] = await Promise.all([
     client.getBalance({ address }),

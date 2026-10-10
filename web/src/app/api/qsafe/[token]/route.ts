@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { createPublicClient, http, isAddress, formatEther } from "viem";
-import { CHAIN } from "@/lib/chain";
+import { isAddress, formatEther } from "viem";
+import { serverClient } from "@/lib/qrpc";
 import { Q } from "@/lib/qchain";
 import { QIdentityAbi, QVaultAbi } from "@/lib/qabi";
 import { kvJson } from "@/lib/kv";
@@ -15,7 +15,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ token: str
   if (!isAddress(token)) return NextResponse.json({ error: "bad token" }, { status: 400 });
   const meta = await kvJson<CoinMeta | null>(`coin:${token.toLowerCase()}`, null);
   if (!Q.identity || !Q.vault) return NextResponse.json({ ...qsafe({ vaultOpen: false, feesVaultedEth: 0, feesClaimedEth: 0, holdersVaultedShare: 0 }), identity: false, vaultId: null });
-  const client = createPublicClient({ transport: http(CHAIN.rpcUrl) });
+  const client = serverClient();
   const root = await client.readContract({ address: Q.identity, abi: QIdentityAbi, functionName: "rootOf", args: [token] }).catch(() => "0x" + "0".repeat(64));
   const identity = root !== "0x" + "0".repeat(64);
   let vaultedUsd = 0;
