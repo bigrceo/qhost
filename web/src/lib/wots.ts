@@ -1,4 +1,4 @@
-// qOMPUTE WOTS reference (TypeScript). Mirrors contracts/src/WOTS.sol,
+// qHOST WOTS reference (TypeScript). Mirrors contracts/src/WOTS.sol,
 // QVault.withdrawDigest and QIdentity.postDigest exactly. Only depends on viem.
 import {
   keccak256,

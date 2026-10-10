@@ -1,4 +1,4 @@
-/** qOMPUTE's own contracts on Robinhood Chain. Empty until deployed. */
+/** qHOST's own contracts on Robinhood Chain. Empty until deployed. */
 const a = (s?: string) => (s && /^0x[0-9a-fA-F]{40}$/.test(s) ? (s as `0x${string}`) : undefined);
 export const Q = {
   vault: a(process.env.NEXT_PUBLIC_QVAULT),

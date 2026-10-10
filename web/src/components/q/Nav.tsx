@@ -6,17 +6,12 @@ import { NAV } from "@/lib/nav";
 import { BRAND } from "@/lib/brand";
 
 export function QMark({ size = 22 }: { size?: number }) {
+  const g: [number, number][] = [[3,1],[4,1],[5,1],[6,1],[7,1],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],[8,2],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[2,4],[3,4],[4,4],[5,4],[6,4],[7,4],[8,4],[2,5],[3,5],[4,5],[5,5],[6,5],[7,5],[8,5],[2,6],[3,6],[4,6],[5,6],[6,6],[7,6],[8,6],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7],[8,7],[2,8],[3,8],[5,8],[7,8],[8,8],[2,9],[5,9],[8,9]];
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <rect width="32" height="32" rx="7" fill="#000" />
-      <g fill="#eceef0" transform="translate(1.5 0)">
-        <rect x="5" y="3" width="6" height="5" rx="1" opacity=".28" />
-        <rect x="5" y="9.5" width="6" height="5" rx="1" opacity=".48" />
-        <rect x="5" y="16" width="6" height="5" rx="1" opacity=".7" />
-        <rect x="5" y="22.5" width="6" height="6.5" rx="1" />
-        <rect x="12.5" y="22.5" width="6" height="6.5" rx="1" />
-        <rect x="20" y="22.5" width="7" height="6.5" rx="1" />
-      </g>
+    <svg width={size} height={size} viewBox="0 0 11 11" aria-hidden>
+      <rect width="11" height="11" rx="2.2" fill="#000" />
+      {g.map(([x, y], i) => <rect key={i} x={x} y={y} width="1" height="1" fill="#eceef0" />)}
+      <rect x="3" y="3" width="1" height="1" fill="#000" /><rect x="6" y="3" width="1" height="1" fill="#000" />
     </svg>
   );
 }
@@ -26,7 +21,7 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap in">
-        <Link href="/" className="brand"><QMark /> <span>qOMPUTE</span></Link>
+        <Link href="/" className="brand"><QMark /> <span>qHOST</span></Link>
         <nav className="links">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={path === n.href ? "on" : ""}>{n.label}</Link>
@@ -49,7 +44,7 @@ export function Footer() {
       <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <QMark size={20} />
-          <span style={{ fontWeight: 700 }}>qOMPUTE</span>
+          <span style={{ fontWeight: 700 }}>qHOST</span>
           <span className="onchain" style={{ marginLeft: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/robinhood.svg" alt="" /> on Robinhood Chain

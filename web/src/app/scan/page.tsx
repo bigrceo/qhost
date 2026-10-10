@@ -64,7 +64,7 @@ export default function ScanPage() {
               <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
                 <Link href="/bunker?tab=auto" className="btn pri">Arm auto-bunker →</Link>
                 <Link href="/bunker?tab=now" className="btn">Bunker mode ▣</Link>
-                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my wallet is ${res.score}/100 exposed on q-day according to @qOMPUTEx. scan yours: https://qompute.online/scan`)}`}>Share</a>
+                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my wallet is ${res.score}/100 exposed on q-day according to @qHOSTx. scan yours: https://qhost.com/scan`)}`}>Share</a>
               </div>
             </div>
           )}

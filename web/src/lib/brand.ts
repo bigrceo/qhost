@@ -3,15 +3,15 @@
  * Tout le site lit ici : nom, domaine, accroche, réseaux.
  */
 export const BRAND = {
-  name: "qOMPUTE",
-  shortName: "qOMPUTE",
-  ticker: "QOMPUTE",
-  domain: process.env.NEXT_PUBLIC_DOMAIN ?? "qompute.online",
-  tagline: "the first quantum-resistant launchpad.",
+  name: "qHOST",
+  shortName: "qHOST",
+  ticker: "QHOST",
+  domain: process.env.NEXT_PUBLIC_DOMAIN ?? "qhost.com",
+  tagline: "Go ghost before q-day.",
   description:
     "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
 
   social: {
-    x: "https://x.com/qOMPUTEx",
+    x: "https://x.com/qHOSTx",
   },
 } as const;

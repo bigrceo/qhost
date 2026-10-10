@@ -22,7 +22,7 @@ const TABS = ["vaults", "auto", "canary", "how"] as const;
 
 function useKeyring() {
   const [k, setK] = useState<Keyring | null>(null);
-  useEffect(() => { setK(loadKeyring()); const f = () => setK(loadKeyring()); window.addEventListener("qompute:keyring", f); return () => window.removeEventListener("qompute:keyring", f); }, []);
+  useEffect(() => { setK(loadKeyring()); const f = () => setK(loadKeyring()); window.addEventListener("qhost:keyring", f); return () => window.removeEventListener("qhost:keyring", f); }, []);
   return k;
 }
 
@@ -155,7 +155,7 @@ function Vaults() {
         <div className="label">backup</div>
         <p style={{ fontSize: 13, color: "var(--ink2)", margin: "10px 0 0" }}>Your vault keys live only in this browser. Lose them and the ETH in those vaults is gone. There is no reset.</p>
         <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-          <button className="btn sm" disabled={!k} onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([exportBackup(k!)], { type: "application/json" })); a.download = "qompute-vault-backup.json"; a.click(); }}>Download backup</button>
+          <button className="btn sm" disabled={!k} onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([exportBackup(k!)], { type: "application/json" })); a.download = "qhost-vault-backup.json"; a.click(); }}>Download backup</button>
         </div>
         <textarea className="input mono" style={{ marginTop: 14, fontSize: 11.5, minHeight: 70 }} placeholder="paste a backup to restore" value={importText} onChange={(e) => setImportText(e.target.value)} />
         <button className="btn sm" style={{ marginTop: 8 }} disabled={!importText} onClick={() => { try { importBackup(importText); setImportText(""); setMsg("backup restored."); } catch (e) { setMsg(e instanceof Error ? e.message : "bad backup"); } }}>Restore</button>

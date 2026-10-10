@@ -4,7 +4,8 @@
  */
 export const COPY = {
   hero: {
-    h1: "the first quantum-resistant launchpad.",
+    h1: "go ghost\nbefore q-day.",
+    eyebrow: "the first quantum-resistant launchpad on Robinhood Chain",
     lede: "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
     cta1: "Launch a coin",
     cta2: "Scan your wallet",
@@ -41,7 +42,7 @@ export const COPY = {
     },
     {
       h: "unless it's in a vault.",
-      p: "A qOMPUTE vault has no elliptic-curve key at all. Its ETH and its stocks only move with a Winternitz signature, which rests on keccak-256 alone. Shor's algorithm doesn't apply to hashes.",
+      p: "A qHOST vault has no elliptic-curve key at all. Its ETH and its stocks only move with a Winternitz signature, which rests on keccak-256 alone. Shor's algorithm doesn't apply to hashes.",
       state: "vault",
       tag: "winternitz vault",
     },
@@ -99,25 +100,25 @@ export const COPY = {
       { y: "2019", t: "Sycamore", p: "Google's 53 qubit chip finishes a task in minutes that it says a supercomputer would need thousands of years for.", k: "closer" },
       { y: "2021", t: "Eagle", p: "IBM crosses 100 qubits on one chip with Eagle, at 127.", k: "closer" },
       { y: "2023", t: "Condor", p: "IBM's Condor passes 1,000 qubits on a single processor.", k: "closer" },
-      { y: "2024", t: "Post-quantum standards", p: "NIST publishes its first post-quantum signature and encryption standards, including SLH-DSA, a hash-based signature like the one guarding qOMPUTE vaults.", k: "defense" },
+      { y: "2024", t: "Post-quantum standards", p: "NIST publishes its first post-quantum signature and encryption standards, including SLH-DSA, a hash-based signature like the one guarding qHOST vaults.", k: "defense" },
       { y: "2024", t: "AlphaQubit", p: "Google DeepMind's AI decodes quantum errors better than the best hand-built methods. AI is now helping build the machine.", k: "ai" },
       { y: "2024", t: "Willow", p: "Google's 105 qubit Willow chip shows errors falling as the code grows, the threshold the field chased for decades.", k: "closer" },
       { y: "2025", t: "Majorana 1", p: "Microsoft unveils a chip built on topological qubits, a new route to stable machines.", k: "closer" },
       { y: "2025", t: "Under a million", p: "A new estimate says RSA-2048 could fall to under a million noisy qubits in under a week, down from 20 million in 2019.", k: "closer" },
       { y: "2025", t: "6,100 qubits", p: "Caltech holds 6,100 atom qubits in one array, the largest yet.", k: "closer" },
-      { y: "now", t: "qOMPUTE on Robinhood Chain", p: "The first launchpad where every coin's dev fees can sit behind a quantum-resistant vault from the first block. Pools open against tokenized stocks.", k: "defense" },
+      { y: "now", t: "qHOST on Robinhood Chain", p: "The first launchpad where every coin's dev fees can sit behind a quantum-resistant vault from the first block. Pools open against tokenized stocks.", k: "defense" },
       { y: "?", t: "q-day", p: "The day a quantum computer can derive a wallet's private key from its public key. Nobody knows the date. The watchtower keeps an estimate.", k: "closer" },
     ],
   },
   watchtower: {
     h: "the watchtower",
-    p: "An AI agent reads the quantum computing wire around the clock. Every story that matters gets a line in the log, and real progress moves the q-day clock. Every launch, vault and sweep on qOMPUTE lands here too.",
+    p: "An AI agent reads the quantum computing wire around the clock. Every story that matters gets a line in the log, and real progress moves the q-day clock. Every launch, vault and sweep on qHOST lands here too.",
     cta: "Scan a wallet",
   },
   outro: {
     h: ["launch before ", "q-day does."],
     p: "Name, ticker, picture. Hold the button. Your coin goes live on Robinhood Chain, paired against a tokenized stock, with its dev vault and post-quantum identity in the same flow.",
-    note: "named for leslie qompute, who first signed with nothing but hashes in 1979.",
+    note: "built on the idea of leslie lamport, who first signed with nothing but hashes in 1979. a ghost leaves no key behind.",
     cta: "Launch a coin",
   },
   launch: {
@@ -138,7 +139,7 @@ export const COPY = {
     tabs: ["Exposure scanner", "Crack a key"],
   },
   bunker: {
-    lede: "ETH and stocks in a qOMPUTE vault sit under a hash with no elliptic-curve key behind it. They only move with a one-time Winternitz signature, made from keccak-256 hash chains in your browser.",
+    lede: "ETH and stocks in a qHOST vault sit under a hash with no elliptic-curve key behind it. They only move with a one-time Winternitz signature, made from keccak-256 hash chains in your browser.",
     tabs: ["Vaults", "Auto-bunker", "Canary", "How it opens"],
   },
 } as const;

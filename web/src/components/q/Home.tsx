@@ -18,6 +18,7 @@ export function Hero() {
     <section className="sec" style={{ paddingTop: "clamp(48px, 8vw, 110px)", minHeight: "calc(100vh - 56px)", display: "flex", alignItems: "center" }}>
       <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.1fr) minmax(0,.9fr)", gap: 40, alignItems: "center" }}>
         <div>
+          <div className="eyebrow" style={{ marginBottom: 18 }}>{COPY.hero.eyebrow}</div>
           <Scramble as="h1" className="h-hero" text={COPY.hero.h1} />
           <p className="lede" style={{ marginTop: 28 }}>{COPY.hero.lede}</p>
           <div style={{ display: "flex", gap: 10, marginTop: 30, flexWrap: "wrap" }}>

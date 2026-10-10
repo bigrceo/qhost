@@ -9,7 +9,7 @@
 import { keccak256, bytesToHex, hexToBytes, type Hex } from "viem";
 import { keygen, identityTree, sign, sigToHex, type Secrets } from "./wots";
 
-const KEY = "qompute:keyring:v1";
+const KEY = "qhost:keyring:v1";
 export type Keyring = { seed: Hex; nextVault: number; vaults: VaultRec[]; identities: Record<string, { seed: Hex; used: number[] }> };
 export type VaultRec = { index: number; vaultId: Hex; label?: string; createdAt: number; spent?: boolean; successorIndex?: number };
 
@@ -19,7 +19,7 @@ export function loadKeyring(): Keyring | null {
   if (typeof window === "undefined") return null;
   try { const s = localStorage.getItem(KEY); return s ? (JSON.parse(s) as Keyring) : null; } catch { return null; }
 }
-export function saveKeyring(k: Keyring) { localStorage.setItem(KEY, JSON.stringify(k)); window.dispatchEvent(new Event("qompute:keyring")); }
+export function saveKeyring(k: Keyring) { localStorage.setItem(KEY, JSON.stringify(k)); window.dispatchEvent(new Event("qhost:keyring")); }
 export function ensureKeyring(): Keyring {
   const k = loadKeyring();
   if (k) return k;
@@ -69,7 +69,7 @@ export function adoptDraft(k: Keyring, nonce: string, token: string) {
 export function exportBackup(k: Keyring) { return JSON.stringify({ v: 1, ...k }, null, 2); }
 export function importBackup(text: string): Keyring {
   const j = JSON.parse(text) as Keyring & { v?: number };
-  if (!/^0x[0-9a-f]{64}$/i.test(j.seed)) throw new Error("not a qOMPUTE vault backup.");
+  if (!/^0x[0-9a-f]{64}$/i.test(j.seed)) throw new Error("not a qHOST vault backup.");
   const k: Keyring = { seed: j.seed, nextVault: j.nextVault ?? 0, vaults: j.vaults ?? [], identities: j.identities ?? {} };
   saveKeyring(k); return k;
 }

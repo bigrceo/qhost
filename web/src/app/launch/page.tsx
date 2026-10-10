@@ -131,13 +131,13 @@ export default function LaunchPage() {
               <div className="panel2" style={{ padding: 16, marginTop: 18, fontSize: 13, color: "var(--ink2)" }}>
                 <b style={{ color: "var(--a)" }}>Save your vault backup now.</b> The vault key and the identity live only in this browser. Lose them and nobody, including us, can open your vault or sign as this coin.
                 <div style={{ marginTop: 10, display: "flex", gap: 8 }}>
-                  <button className="btn sm" onClick={() => download(`qompute-backup-${symbol.toLowerCase()}.json`, exportBackup(ensureKeyring()))}>Download backup</button>
+                  <button className="btn sm" onClick={() => download(`qhost-backup-${symbol.toLowerCase()}.json`, exportBackup(ensureKeyring()))}>Download backup</button>
                   <Link className="btn sm" href="/bunker">Open the vault page</Link>
                 </div>
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
                 <Link className="btn pri" href={`/t/${result.token}`}>Open ${symbol.toUpperCase()} →</Link>
-                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`$${symbol.toUpperCase()} is live on qOMPUTE, the first quantum-resistant launchpad on Robinhood Chain. dev vault locked.\n\nhttps://qompute.online/t/${result.token}`)}`}>Post on X</a>
+                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`$${symbol.toUpperCase()} is live on qHOST, the first quantum-resistant launchpad on Robinhood Chain. dev vault locked.\n\nhttps://qhost.com/t/${result.token}`)}`}>Post on X</a>
               </div>
             </div>
           ) : (

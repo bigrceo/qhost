@@ -28,7 +28,7 @@ async function readWire(): Promise<Item[]> {
   const out: Item[] = [];
   for (const url of FEEDS) {
     try {
-      const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; qompute-watchtower/1.0)", accept: "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(8000) });
+      const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; qhost-watchtower/1.0)", accept: "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(8000) });
       const xml = await r.text();
       const items = xml.split("<item>").slice(1, 25);
       DEBUG[url] = `${r.status} ${items.length}`;

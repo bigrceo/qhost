@@ -11,11 +11,11 @@ const S = [
     "Because the chain keeps everything forever, the risk starts now: attackers can harvest public keys today and decrypt later. Moving to a quantum-resistant key after q-day is too late for any key that was already exposed.",
   ]],
   ["survives", "What survives q-day", [
-    "Hash-based constructions avoid the elliptic-curve problem targeted by Shor's algorithm. Generic quantum preimage search is modeled with Grover's algorithm, which roughly square-roots the search work: a 192-bit preimage corresponds to about 2^96 search steps under that model. Collision resistance and implementation security require separate analysis. NIST standardized a hash-based signature scheme, SLH-DSA (FIPS 205), in 2024; qOMPUTE's scheme is a Winternitz one-time signature over keccak-256, not that standard.",
-    "qOMPUTE builds everything that has to survive q-day out of hashes.",
+    "Hash-based constructions avoid the elliptic-curve problem targeted by Shor's algorithm. Generic quantum preimage search is modeled with Grover's algorithm, which roughly square-roots the search work: a 192-bit preimage corresponds to about 2^96 search steps under that model. Collision resistance and implementation security require separate analysis. NIST standardized a hash-based signature scheme, SLH-DSA (FIPS 205), in 2024; qHOST's scheme is a Winternitz one-time signature over keccak-256, not that standard.",
+    "qHOST builds everything that has to survive q-day out of hashes.",
   ]],
   ["vaults", "Vaults", [
-    "A Winternitz one-time signature (WOTS) turns a list of secrets into a signature by hashing each secret a number of times set by the message. qOMPUTE uses 34 chains: 32 for the bytes of the message digest, 2 for a checksum. Each chain value is 24 bytes (192 bits), and each chain is at most 255 steps long (w = 256). A signature is 34 × 24 = 816 bytes.",
+    "A Winternitz one-time signature (WOTS) turns a list of secrets into a signature by hashing each secret a number of times set by the message. qHOST uses 34 chains: 32 for the bytes of the message digest, 2 for a checksum. Each chain value is 24 bytes (192 bits), and each chain is at most 255 steps long (w = 256). A signature is 34 × 24 = 816 bytes.",
     "The vault id is keccak-256 over the 34 chain ends. The QVault contract keeps balances per vault id, for ETH and for any ERC-20, which on Robinhood Chain means tokenized stocks. There is no private key for a vault. To withdraw, the contract re-hashes the signature to the end of each chain, hashes the ends, and checks the result matches the vault id. It pays the recipient the amount, and moves everything left to the next vault named in the signed message. The message digest binds the chain id, the contract, the vault, the token, the recipient, the amount and the next vault.",
     "The checksum is what stops forgery. Revealing a chain at step d lets anyone compute later steps, so an attacker could push a byte of the message up. The checksum is the sum of 255 − d over all bytes, so raising any byte lowers the checksum, which would mean walking a checksum chain backwards through a hash. Nobody can.",
     "One key, one signature. A spent vault refuses further withdrawals and forwards nothing; whatever remains of other tokens can be swept by anyone to its recorded successor.",
@@ -26,7 +26,7 @@ const S = [
     "A valid update proves that its message was signed with a hash-based leaf belonging to the published identity root. It does not automatically prove that the announcement is true, that a token is a good investment, or that its creator still controls every related account.",
   ]],
   ["launches", "Launches", [
-    "The coin launch is built on Karat, the Uniswap v4 launchpad of Robinhood Chain. Name, ticker, picture, and the tokenized stock to pair against. Your wallet signs the transactions; nothing private is sent to qOMPUTE. The pool opens against that stock with a fixed supply and liquidity that cannot be pulled.",
+    "The coin launch is built on Karat, the Uniswap v4 launchpad of Robinhood Chain. Name, ticker, picture, and the tokenized stock to pair against. Your wallet signs the transactions; nothing private is sent to qHOST. The pool opens against that stock with a fixed supply and liquidity that cannot be pulled.",
     "In the same flow, your browser mints a fresh vault key, whose hash becomes the coin's dev vault, and an identity tree, whose root is registered on chain against the new token. Creator fees are claimed from the token in the pair asset and can be swept into the vault from the Vault page.",
     "A multi-transaction launch is not one atomic operation. Token creation can confirm before the identity step fails. If the flow reports an error after submission, inspect the wallet history before starting a new launch. Blind retries can create another token.",
   ]],
@@ -54,8 +54,8 @@ export default function TechPage() {
   return (
     <div className="wrap" style={{ padding: "48px 0 80px" }}>
       <Scramble as="h1" className="h-l" text="how it works." />
-      <p className="lede" style={{ marginTop: 16 }}>The cryptography, launch flow and data readers behind qOMPUTE on Robinhood Chain. Learn how wallet scans work, how coins are monitored, and what must be verified before relying on a vault.</p>
-      <p className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 18, maxWidth: 70 + "ch" }}>in 1979 leslie qompute showed you can sign with nothing but a hash function. every vault here descends from that idea.</p>
+      <p className="lede" style={{ marginTop: 16 }}>The cryptography, launch flow and data readers behind qHOST on Robinhood Chain. Learn how wallet scans work, how coins are monitored, and what must be verified before relying on a vault.</p>
+      <p className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 18, maxWidth: 70 + "ch" }}>in 1979 leslie lamport showed you can sign with nothing but a hash function. every vault here descends from that idea. a ghost leaves no key behind.</p>
       <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: 40, marginTop: 40, alignItems: "start" }}>
         <nav style={{ position: "sticky", top: 76, display: "grid", gap: 6, fontSize: 13.5 }}>
           {S.map(([id, t]) => <a key={id} href={`#${id}`} style={{ color: "var(--ink2)" }}>{t}</a>)}
