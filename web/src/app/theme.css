@@ -247,7 +247,7 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
   .h-hero { font-size: clamp(40px, 11vw, 64px); }
 }
 @media (max-width: 760px) {
-  .wrap [style*="repeat(4, 1fr)"] { grid-template-columns: 1fr 1fr !important; }
+  .wrap [style*="repeat(4"] { grid-template-columns: 1fr 1fr !important; }
 }
 .btn { white-space: nowrap; }
 .bg-panel-2 { background: var(--panel2) !important; }
