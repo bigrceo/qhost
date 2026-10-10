@@ -11,6 +11,8 @@ export const BRAND = {
   description:
     "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
 
+  /** $QHOST on Robinhood Chain. */
+  ca: "0x449d057b556dd73335ab99b390b574e579da8b7e",
   social: {
     x: "https://x.com/qHOSTx",
   },

@@ -11,6 +11,7 @@ import { CanaryBird } from "./CanaryBird";
 import { useMarkets } from "@/lib/useMarkets";
 import { useVaultStats } from "@/lib/useVaults";
 import { useCanary } from "@/lib/useCanary";
+import { CA } from "./CA";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -25,6 +26,7 @@ export function Hero() {
             <Link href="/launch" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
+          <CA />
           <div className="onchain">
             on Robinhood Chain
           </div>
