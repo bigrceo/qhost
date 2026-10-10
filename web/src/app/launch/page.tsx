@@ -184,7 +184,7 @@ export default function LaunchPage() {
               <div style={{ marginTop: 4 }}>
                 {!isConnected ? <ConnectButton full /> : <Hold label={label} holdLabel="keep holding…" disabled={!ready || busy} onDone={launch} />}
                 <div className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 10 }}>
-                  {isConnected ? `${oneTx ? "one signature" : "three signatures"} · about $${buyUsd} of ETH buys your first ${asset?.symbol}-paired bag · 2 % pool fee, paid to holders` : "connect a wallet on Robinhood Chain to launch"}
+                  {isConnected ? `${oneTx ? "one signature" : "three signatures"} · about $${buyUsd} of ETH buys your first ${asset?.symbol}-paired bag · 2 % pool fee: 70 % to holders, 30 % to the protocol` : "connect a wallet on Robinhood Chain to launch"}
                 </div>
                 {err && <div style={{ color: "var(--r)", fontSize: 13, marginTop: 10 }}>{err}</div>}
                 {UNCONFIGURED && <div style={{ color: "var(--a)", fontSize: 13, marginTop: 10 }}>No launchpad deployment configured.</div>}
