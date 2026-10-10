@@ -8,7 +8,7 @@ import data from "../src/lib/pair-assets.json";
 const abi = JSON.parse(fs.readFileSync("../contracts/abi/QLauncherV2.json", "utf8"));
 const L = fs.readFileSync("/tmp/qlv2.addr", "utf8").trim() as `0x${string}`;
 const router = "0x5b03ca37137feb729a9e4427c5683998b4ab09e3", pad = "0xd57759fc069ff9f8901042e3df8f13708c0d9e6f", hook = "0x78af3e194cbfb6e04c35d7247685becd47ab20c0";
-const HOUSE = "0x00000000000000000000000000000000000000B0";
+const HOUSE = process.env.HOUSE ?? "0x00000000000000000000000000000000000000B0";
 const chain = defineChain({ id: 4663, name: "fork", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } } });
 const dev = privateKeyToAccount("0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d");
 const trader = privateKeyToAccount("0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a");
