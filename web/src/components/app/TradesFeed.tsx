@@ -131,7 +131,7 @@ export function SupplySplit({
                   style={{
                     width: `${Math.min(pct(r.value), 100)}%`,
                     backgroundImage:
-                      "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+                      "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
                     opacity: r.tone === "text-ink" ? 0.35 : 1,
                   }}
                 />

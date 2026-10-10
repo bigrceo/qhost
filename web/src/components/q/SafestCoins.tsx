@@ -11,7 +11,7 @@ export function ScoreRing({ n, size = 44 }: { n: number; size?: number }) {
   const r = (size - 6) / 2, c = 2 * Math.PI * r;
   const col = n >= 70 ? "var(--ice)" : n >= 35 ? "var(--a)" : "var(--r)";
   return (
-    <div className="ring" style={{ width: size, height: size }}>
+    <div className="qring" style={{ width: size, height: size }}>
       <svg width={size} height={size}><circle cx={size / 2} cy={size / 2} r={r} stroke="#ffffff14" strokeWidth="3" fill="none" /><circle cx={size / 2} cy={size / 2} r={r} stroke={col} strokeWidth="3" fill="none" strokeDasharray={c} strokeDashoffset={c * (1 - n / 100)} strokeLinecap="round" /></svg>
       <b>{n}</b>
     </div>

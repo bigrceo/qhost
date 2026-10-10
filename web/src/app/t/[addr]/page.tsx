@@ -3,8 +3,6 @@
 import { use } from "react";
 import Link from "next/link";
 import { useReadContract } from "wagmi";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
 import { Reveal } from "@/components/motion/Reveal";
 import { Eyebrow } from "@/components/ui/Button";
 import { TokenIcon } from "@/components/app/TokenIcon";
@@ -16,7 +14,6 @@ import { TradesFeed, SupplySplit } from "@/components/app/TradesFeed";
 import { Holders } from "@/components/app/Holders";
 import { LaunchTax } from "@/components/app/LaunchTax";
 import { KARAT, UNCONFIGURED, V4, explorerAddress, explorerToken } from "@/lib/chain";
-import { NAV } from "@/lib/nav";
 import { useMarket, marketCapUsd, volumeUsd } from "@/lib/useMarkets";
 import { pairAsset } from "@/lib/pairAssets";
 import { compactUsd } from "@/lib/reward";
@@ -57,7 +54,6 @@ export default function TokenPage({ params }: { params: Promise<{ addr: string }
 
   return (
     <>
-      <Header nav={NAV} ctaLabel="Launch a token" ctaHref="/launch" wallet />
       <main className="relative isolate px-5 pb-24 pt-[130px] sm:pb-32">
         <div
           aria-hidden
@@ -120,7 +116,7 @@ export default function TokenPage({ params }: { params: Promise<{ addr: string }
                             style={{
                               width: `${progress}%`,
                               backgroundImage:
-                                "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+                                "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
                             }}
                           />
                         </div>
@@ -185,7 +181,6 @@ export default function TokenPage({ params }: { params: Promise<{ addr: string }
           )}
         </div>
       </main>
-      <Footer bare />
     </>
   );
 }

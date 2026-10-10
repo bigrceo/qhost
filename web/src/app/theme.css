@@ -196,9 +196,9 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 @keyframes beat { to { stroke-dashoffset: -440; } }
 
 /* score ring */
-.ring { position: relative; width: 44px; height: 44px; }
-.ring svg { transform: rotate(-90deg); }
-.ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.qring { position: relative; width: 44px; height: 44px; }
+.qring svg { transform: rotate(-90deg); }
+.qring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; font-weight: 500; }
 
 /* nav */
 .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: #040506db; border-bottom: 1px solid var(--line); }
@@ -264,3 +264,10 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 .ca-b { font-family: var(--mono); font-size: 12px; color: var(--ink); padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line2); background: #ffffff08; white-space: nowrap; }
 .ca-b:hover { border-color: #ffffff47; }
 .onchain { margin-top: 16px; }
+
+/* qHOST palette over the inherited trading components (was gold) */
+:root {
+  --accent: #b9c8ff; --accent-2: #a9baf5; --accent-light: #dbe3ff; --accent-deep: #8a9be0;
+  --accent-soft: rgba(185, 200, 255, 0.08); --accent-ring: rgba(185, 200, 255, 0.35); --accent-shadow: rgba(185, 200, 255, 0.3);
+  --panel-gold: rgba(185, 200, 255, 0.06); --border-gold: rgba(185, 200, 255, 0.3); --gold: #b9c8ff; --bg-2: #07080b;
+}

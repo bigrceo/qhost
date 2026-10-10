@@ -164,7 +164,7 @@ function MarketCard({ m }: { m: Market }) {
             style={{
               width: `${progress}%`,
               backgroundImage:
-                "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+                "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
             }}
           />
         </div>

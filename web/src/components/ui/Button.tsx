@@ -21,13 +21,13 @@ const PILL: Record<
   gold: {
     style: {
       backgroundImage:
-        "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+        "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
       boxShadow:
-        "inset 0 1px 0 rgba(255,255,255,.35), 0 10px 28px -10px rgba(245,190,9,.6)",
+        "inset 0 1px 0 rgba(255,255,255,.35), 0 10px 28px -10px rgba(185,200,255,.6)",
     },
     text: "text-black",
     dot: "bg-black",
-    arrow: "#f5be09",
+    arrow: "#b9c8ff",
   },
   dark: {
     style: {

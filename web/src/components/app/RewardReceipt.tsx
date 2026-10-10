@@ -107,7 +107,7 @@ export function RewardReceipt({ market }: { market: Market }) {
                 className="w-full rounded-full px-6 py-3 text-[15px] font-medium text-black transition-transform duration-200 hover:scale-[1.01] disabled:opacity-40"
                 style={{
                   backgroundImage:
-                    "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+                    "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
                 }}
               >
                 {isPending || mining
@@ -149,7 +149,7 @@ export function RewardReceipt({ market }: { market: Market }) {
                 className="w-full rounded-full px-6 py-3 text-[15px] font-medium text-black transition-transform duration-200 hover:scale-[1.01] disabled:opacity-40"
                 style={{
                   backgroundImage:
-                    "linear-gradient(110deg, #ffd34d 0%, #f5be09 55%, #ecb500 100%)",
+                    "linear-gradient(110deg, #dbe3ff 0%, #b9c8ff 55%, #a9baf5 100%)",
                 }}
               >
                 {isPending || mining ? "Compounding…" : `2. Buy ${market.symbol} with it`}
