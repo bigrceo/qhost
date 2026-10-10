@@ -7,7 +7,7 @@ import { kv } from "@/lib/kv";
  * served by /i/<id>.<ext>. That URL is what gets written on chain at launch.
  */
 const TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
-const MAX_BYTES = 1_500_000;
+const MAX_BYTES = 1_000_000;
 
 function b64(bytes: Uint8Array) {
   let s = "";
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   if (!file) return NextResponse.json({ error: "No image received." }, { status: 400 });
   const ext = TYPES[file.type];
   if (!ext) return NextResponse.json({ error: "PNG, JPEG, WebP or GIF only." }, { status: 415 });
-  if (file.size > MAX_BYTES) return NextResponse.json({ error: "Image is over 1.5 MB." }, { status: 413 });
+  if (file.size > MAX_BYTES) return NextResponse.json({ error: "Image is over 1 MB." }, { status: 413 });
   try {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const id = Array.from(crypto.getRandomValues(new Uint8Array(9)), (b) => b.toString(16).padStart(2, "0")).join("");

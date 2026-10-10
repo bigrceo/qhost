@@ -10,5 +10,6 @@
     { "pattern": "www.qhost.world", "custom_domain": true }
   ],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "qhost", "database_id": "143d955b-339f-49a3-9d65-e9d62892a1f4" }],
   "kv_namespaces": [{ "binding": "QKV", "id": "2efd6d6c02844be08d9aa1d0d9aa69a4" }]
 }

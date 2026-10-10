@@ -21,7 +21,9 @@ export async function GET() {
   if (max.toString() !== prev.max) await kvSet("canary:max", { max: max.toString() });
   const alive = nonce === 0 && bal >= max;
   const out = { configured: true, address: addr, alive, nonce, balance: formatEther(bal), balanceWei: bal.toString(), checkedAt: Date.now() };
-  await kvSet("canary:last", out).catch(() => {});
+  // refresh the stored reading at most every five minutes
+  const last = await kvJson<{ checkedAt?: number } | null>("canary:last", null);
+  if (!last || Date.now() - (last.checkedAt ?? 0) > 300_000) await kvSet("canary:last", out).catch(() => {});
   return NextResponse.json(out, { headers: { "cache-control": "no-store" } });
   } catch {
     // the chain did not answer: serve the last confirmed reading rather than an error

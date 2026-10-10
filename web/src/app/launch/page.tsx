@@ -61,7 +61,7 @@ export default function LaunchPage() {
     setUploading(true);
     try {
       const png = await squarePng(file, 512);
-      const body = new FormData(); body.append("file", png, "logo.png");
+      const body = new FormData(); body.append("file", png, `logo.${png.type.split("/")[1] ?? "png"}`);
       const r = await fetch("/api/upload", { method: "POST", body }); const j = await r.json();
       if (!r.ok || !j.url) throw new Error(j.error || "Upload failed.");
       setLogoURI(j.url);
@@ -249,5 +249,11 @@ async function squarePng(file: File, size: number): Promise<Blob> {
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, canvas.width, canvas.height);
   bmp.close();
-  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error("Could not encode the image."))), "image/png"));
+  const enc = (type: string, q?: number) => new Promise<Blob | null>((res) => canvas.toBlob((b) => res(b), type, q));
+  // smallest first: webp where the browser can encode it, then png, then jpeg as a last resort
+  for (const [type, q] of [["image/webp", 0.9], ["image/png", undefined], ["image/jpeg", 0.88]] as const) {
+    const b = await enc(type, q);
+    if (b && b.type === type && b.size <= 950_000) return b;
+  }
+  throw new Error("Could not encode the image.");
 }
