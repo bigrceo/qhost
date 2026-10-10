@@ -50,9 +50,9 @@ export function Footer() {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <QMark size={20} />
           <span style={{ fontWeight: 700 }}>qOMPUTE</span>
-          <span className="chip" style={{ marginLeft: 8 }}>
+          <span className="onchain" style={{ marginLeft: 10 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/robinhood.svg" alt="" /> live on Robinhood Chain
+            <img src="/robinhood.svg" alt="" /> on Robinhood Chain
           </span>
         </div>
         <nav style={{ display: "flex", gap: 18, fontSize: 13, color: "var(--mute)" }}>

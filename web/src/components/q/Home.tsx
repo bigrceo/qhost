@@ -24,9 +24,9 @@ export function Hero() {
             <Link href="/launch" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
-          <div className="chip" style={{ marginTop: 26 }}>
+          <div className="onchain">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/robinhood.svg" alt="" /> live on Robinhood Chain · pools against tokenized stocks
+            <img src="/robinhood.svg" alt="" /> on Robinhood Chain
           </div>
         </div>
         <div>
