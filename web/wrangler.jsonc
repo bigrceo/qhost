@@ -4,6 +4,10 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat"],
+  "routes": [
+    { "pattern": "qhost.world", "custom_domain": true },
+    { "pattern": "www.qhost.world", "custom_domain": true }
+  ],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "kv_namespaces": [{ "binding": "QKV", "id": "2efd6d6c02844be08d9aa1d0d9aa69a4" }]
 }

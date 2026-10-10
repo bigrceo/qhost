@@ -6,7 +6,7 @@ export const BRAND = {
   name: "qHOST",
   shortName: "qHOST",
   ticker: "QHOST",
-  domain: process.env.NEXT_PUBLIC_DOMAIN ?? "qhost.com",
+  domain: process.env.NEXT_PUBLIC_DOMAIN ?? "qhost.world",
   tagline: "Go ghost before q-day.",
   description:
     "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",

@@ -137,7 +137,7 @@ export default function LaunchPage() {
               </div>
               <div style={{ display: "flex", gap: 8, marginTop: 18 }}>
                 <Link className="btn pri" href={`/t/${result.token}`}>Open ${symbol.toUpperCase()} →</Link>
-                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`$${symbol.toUpperCase()} is live on qHOST, the first quantum-resistant launchpad on Robinhood Chain. dev vault locked.\n\nhttps://qhost.com/t/${result.token}`)}`}>Post on X</a>
+                <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`$${symbol.toUpperCase()} is live on qHOST, the first quantum-resistant launchpad on Robinhood Chain. dev vault locked.\n\nhttps://qhost.world/t/${result.token}`)}`}>Post on X</a>
               </div>
             </div>
           ) : (
