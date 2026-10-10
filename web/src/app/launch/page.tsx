@@ -33,7 +33,7 @@ export default function LaunchPage() {
   const [uploadError, setUploadError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const [assetAddr, setAssetAddr] = useState(ORDERED[0]?.address ?? "");
-  const [firstBuy, setFirstBuy] = useState("0");
+  const [buyUsd, setBuyUsd] = useState(10);
   const [step, setStep] = useState<Step>("idle");
   const [err, setErr] = useState("");
   const [result, setResult] = useState<{ token: Hex; tx: Hex; vaultId: Hex; root: Hex; idTx?: Hex } | null>(null);
@@ -44,8 +44,12 @@ export default function LaunchPage() {
   const asset = useMemo(() => ORDERED.find((a) => a.address === assetAddr), [assetAddr]);
   const warning = asset ? depthWarning(asset) : null;
   const pad = KARAT.launchpad as `0x${string}`;
+  // the launchpad requires an opening buy in the paired asset (it reverts on zero), capped at 1 % of supply
+  const firstBuy = asset && asset.priceUsd > 0 ? (buyUsd / asset.priceUsd).toFixed(8) : "0";
   let firstBuyRaw = 0n;
-  try { firstBuyRaw = parseUnits(firstBuy || "0", asset?.decimals ?? 18); } catch { firstBuyRaw = 0n; }
+  try { firstBuyRaw = parseUnits(firstBuy, asset?.decimals ?? 18); } catch { firstBuyRaw = 0n; }
+  const assetBal = useReadContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "balanceOf", args: address ? [address] : undefined, query: { enabled: !!address && !UNCONFIGURED, refetchInterval: 15_000 } });
+  const hasFunds = ((assetBal.data as bigint | undefined) ?? 0n) >= firstBuyRaw && firstBuyRaw > 0n;
 
   const allowance = useReadContract({ address: assetAddr as `0x${string}`, abi: KaratTokenAbi, functionName: "allowance", args: address ? [address, pad] : undefined, query: { enabled: !!address && !UNCONFIGURED } });
   const needsApprove = firstBuyRaw > 0n && ((allowance.data as bigint | undefined) ?? 0n) < firstBuyRaw;
@@ -65,7 +69,7 @@ export default function LaunchPage() {
     finally { setUploading(false); if (fileRef.current) fileRef.current.value = ""; }
   }
 
-  const ready = isConnected && !UNCONFIGURED && name.trim().length > 0 && symbol.trim().length > 0 && !!asset && !!logoURI;
+  const ready = isConnected && !UNCONFIGURED && name.trim().length > 0 && symbol.trim().length > 0 && !!asset && !!logoURI && hasFunds;
 
   async function launch() {
     if (!ready || !client || !address) return;
@@ -172,17 +176,22 @@ export default function LaunchPage() {
                 {warning && <div className="mono" style={{ fontSize: 11.5, color: "var(--a)" }}>{warning}</div>}
               </div>
               <div className="field">
-                <span>First buy</span>
+                <span>Opening buy, paid in {asset?.symbol}</span>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {["0", "0.05", "0.25", "1", "5"].map((v) => (
-                    <button type="button" key={v} className={`chip ${firstBuy === v ? "ice" : ""}`} style={{ height: 32, padding: "0 12px", fontSize: 12.5 }} onClick={() => setFirstBuy(v)}>{v === "0" ? "none" : `${v} ${asset?.symbol ?? ""}`}</button>
+                  {[2, 10, 25, 40].map((v) => (
+                    <button type="button" key={v} className={`chip ${buyUsd === v ? "ice" : ""}`} style={{ height: 32, padding: "0 12px", fontSize: 12.5 }} onClick={() => setBuyUsd(v)}>${v} · {asset ? (v / asset.priceUsd).toFixed(4) : "0"} {asset?.symbol}</button>
                   ))}
+                </div>
+                <div className="mono" style={{ fontSize: 11.5, color: isConnected && !hasFunds ? "var(--a)" : "var(--mute)" }}>
+                  {isConnected && !hasFunds
+                    ? `this wallet needs ${firstBuy} ${asset?.symbol} (about $${buyUsd}) for the opening buy. every pool opens with a first buy in its paired stock.`
+                    : `every pool opens with a first buy in its paired stock, capped at 1 % of supply.`}
                 </div>
               </div>
               <div style={{ marginTop: 6 }}>
                 {!isConnected ? <ConnectButton full /> : (
                   <Hold
-                    label={step === "idle" || step === "error" ? (needsApprove ? "Hold to approve + launch" : "Hold to launch") : step === "approve" ? "approving the first buy…" : step === "create" ? "creating the coin and its pool…" : "writing the identity root…"}
+                    label={step === "idle" || step === "error" ? (!logoURI ? "Add a picture to launch" : !name.trim() || !symbol.trim() ? "Name and ticker first" : !hasFunds ? `You need ${asset?.symbol} for the opening buy` : needsApprove ? "Hold to approve + launch" : "Hold to launch") : step === "approve" ? "approving the first buy…" : step === "create" ? "creating the coin and its pool…" : "writing the identity root…"}
                     holdLabel="keep holding…"
                     disabled={!ready || (step !== "idle" && step !== "error")}
                     onDone={launch}
