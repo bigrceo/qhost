@@ -61,7 +61,9 @@ export async function GET(req: Request) {
     if (wire.length) {
       const seen = new Set(news.map((n) => n.url));
       const added = wire.filter((w) => !seen.has(w.url));
-      const moved = added.reduce((s, w) => s + (w.delta ?? 0), 0);
+      // only strong headlines move the clock, one day each, and never more than two days per read
+      const strong = added.filter((w) => Math.abs(w.delta ?? 0) >= 2);
+      const moved = Math.max(-2, Math.min(2, strong.reduce((s, w) => s + Math.sign(w.delta ?? 0), 0)));
       if (moved !== 0) { shift += moved; lastMove = moved; lastMoveAt = Date.now(); }
       news = [...added, ...news].slice(0, 60);
     }
