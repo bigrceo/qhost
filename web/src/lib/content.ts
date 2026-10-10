@@ -4,8 +4,8 @@
  */
 export const COPY = {
   hero: {
-    h1: "go ghost\nbefore q-day.",
-    eyebrow: "the first quantum-resistant launchpad on Robinhood Chain",
+    h1: "the first quantum-resistant launchpad.",
+    eyebrow: "go ghost before q-day.",
     lede: "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
     cta1: "Launch a coin",
     cta2: "Scan your wallet",
