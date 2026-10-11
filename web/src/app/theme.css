@@ -271,3 +271,15 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
   --accent-soft: rgba(185, 200, 255, 0.08); --accent-ring: rgba(185, 200, 255, 0.35); --accent-shadow: rgba(185, 200, 255, 0.3);
   --panel-gold: rgba(185, 200, 255, 0.06); --border-gold: rgba(185, 200, 255, 0.3); --gold: #b9c8ff; --bg-2: #07080b;
 }
+
+/* live coins rows */
+.live-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto auto; gap: 18px; align-items: center; padding: 14px 18px; }
+.live-num { text-align: right; min-width: 78px; }
+.live-num b { display: block; font-family: var(--mono); font-weight: 500; font-size: 15px; }
+.live-num span { font-size: 11px; color: var(--mute); }
+@media (max-width: 700px) { .live-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; } .hide-s { display: none; } }
+/* contracts table */
+.ctab { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.ctab a { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 13px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; color: var(--ink2); overflow-wrap: anywhere; }
+.ctab a:first-child { border-top: 0; } .ctab a:hover { background: #ffffff05; } .ctab a b { color: var(--ink); font-weight: 500; }
+@media (max-width: 600px) { .ctab a { grid-template-columns: 1fr; gap: 4px; } }

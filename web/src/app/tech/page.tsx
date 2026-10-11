@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Scramble } from "@/components/q/Scramble";
+import { Q } from "@/lib/qchain";
+import { KARAT, CHAIN } from "@/lib/chain";
+import { BRAND } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Tech" };
 
@@ -59,7 +62,7 @@ export default function TechPage() {
       <div style={{ display: "grid", gridTemplateColumns: "200px minmax(0,1fr)", gap: 40, marginTop: 40, alignItems: "start" }}>
         <nav style={{ position: "sticky", top: 76, display: "grid", gap: 6, fontSize: 13.5 }}>
           {S.map(([id, t]) => <a key={id} href={`#${id}`} style={{ color: "var(--ink2)" }}>{t}</a>)}
-          <a href="https://github.com" className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 10 }}>contracts: QVault · QIdentity · QBunker</a>
+          <a href="#contracts" className="mono" style={{ fontSize: 12, color: "var(--ice)", marginTop: 10 }}>contract addresses ↓</a>
         </nav>
         <article style={{ display: "grid", gap: 44 }}>
           {S.map(([id, t, ps]) => (
@@ -68,6 +71,15 @@ export default function TechPage() {
               {ps.map((p, i) => <p key={i} style={{ color: "var(--ink2)", fontSize: 15.5, lineHeight: 1.65, marginTop: 14 }}>{p}</p>)}
             </section>
           ))}
+          <section id="contracts">
+            <h2 className="h-m">Contracts</h2>
+            <p style={{ color: "var(--ink2)", fontSize: 15.5, lineHeight: 1.65, marginTop: 14 }}>Everything qHOST does on Robinhood Chain goes through these addresses. None of the qHOST contracts has an owner or an upgrade path. Read them, then decide.</p>
+            <div className="ctab" style={{ marginTop: 16 }}>
+              {([["$QHOST", BRAND.ca], ["Launcher", Q.launcher], ["QVault", Q.vault], ["QIdentity", Q.identity], ["QBunker", Q.bunker], ["Canary", Q.canary], ["Launchpad engine", KARAT.launchpad], ["Swap router", KARAT.router]] as [string, string | undefined][]).filter(([, a]) => !!a).map(([n, a]) => (
+                <a key={n} href={`${CHAIN.explorer}/address/${a}`} target="_blank" rel="noreferrer"><b>{n}</b><span>{a} ↗</span></a>
+              ))}
+            </div>
+          </section>
           <div style={{ display: "flex", gap: 10 }}><Link href="/launch" className="btn pri">Launch a coin →</Link><Link href="/bunker" className="btn">Explore vaults</Link></div>
         </article>
       </div>
