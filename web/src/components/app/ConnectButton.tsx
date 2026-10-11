@@ -23,6 +23,54 @@ const LABEL: Record<string, string> = {
 const MENU =
   "absolute right-0 z-50 mt-2 overflow-hidden rounded-[14px] bg-card p-1.5 ring-1 ring-white/10 shadow-[0_16px_40px_-10px_rgba(0,0,0,.6)]";
 
+/**
+ * What a visitor can actually use to connect.
+ * With a wallet in the browser: one tap. Without one (most phones): open this page inside
+ * a wallet app. Never a button that silently does nothing.
+ */
+function ConnectChoices({ w, close }: { w: ReturnType<typeof useWallet>; close: () => void }) {
+  const [err, setErr] = useState("");
+  const hasInjected = typeof window !== "undefined" && typeof (window as unknown as { ethereum?: unknown }).ethereum !== "undefined";
+  const here = typeof window !== "undefined" ? window.location.href : "https://qhost.world/launch";
+  const bare = here.replace(/^https?:\/\//, "");
+  const injected = w.connectors.filter((c) => c.id !== "walletConnect");
+  // several wallets announce themselves (EIP-6963); hide the generic entry when a named one exists
+  const named = injected.filter((c) => c.id !== "injected");
+  const list = hasInjected ? (named.length ? named : injected) : [];
+  const row = "group mb-2 flex w-full items-center justify-between rounded-[14px] border border-line bg-panel px-4 py-3.5 text-left transition-colors hover:border-accent/50 disabled:opacity-50";
+  const go = (c: (typeof w.connectors)[number]) => {
+    setErr("");
+    w.connect({ connector: c }, { onSuccess: close, onError: (e) => setErr(/rejected|denied/i.test(e.message) ? "You cancelled the request in your wallet." : e.message.split("\n")[0].slice(0, 140)) });
+  };
+  const apps: [string, string][] = [
+    ["MetaMask", `https://metamask.app.link/dapp/${bare}`],
+    ["Coinbase Wallet", `https://go.cb-w.com/dapp?cb_url=${encodeURIComponent(here)}`],
+    ["Trust Wallet", `https://link.trustwallet.com/open_url?coin_id=60&url=${encodeURIComponent(here)}`],
+    ["OKX Wallet", `https://www.okx.com/download?deeplink=${encodeURIComponent("okx://wallet/dapp/url?dappUrl=" + encodeURIComponent(here))}`],
+  ];
+  return (
+    <>
+      {list.map((c) => (
+        <button key={c.uid} type="button" disabled={w.isPending} onClick={() => go(c)} className={row}>
+          <span className="text-[15px] font-semibold text-ink">{LABEL[c.id] ?? c.name}</span><span className="text-muted">→</span>
+        </button>
+      ))}
+      {!hasInjected && (
+        <>
+          <p className="mb-3 text-[13px] leading-relaxed text-muted">No wallet found in this browser. Open qHOST inside your wallet app, then launch from there:</p>
+          {apps.map(([n, href]) => (
+            <a key={n} href={href} className={row}><span className="text-[15px] font-semibold text-ink">Open in {n}</span><span className="text-muted">↗</span></a>
+          ))}
+          <button type="button" className={row} onClick={() => { navigator.clipboard?.writeText(here); setErr("Link copied. Paste it in your wallet's browser."); }}>
+            <span className="text-[15px] font-semibold text-ink">Copy link for another wallet</span><span className="text-muted">⧉</span>
+          </button>
+        </>
+      )}
+      {err && <p className="mb-2 text-[12.5px] text-orange">{err}</p>}
+    </>
+  );
+}
+
 export function ConnectButton({ full = false }: { full?: boolean }) {
   const w = useWallet();
   const [open, setOpen] = useState(false);
@@ -138,38 +186,7 @@ export function ConnectButton({ full = false }: { full?: boolean }) {
         maxWidth={380}
       >
         <div className="p-5 pt-3">
-          {w.connectors.map((c) => (
-            <button
-              key={c.uid}
-              type="button"
-              disabled={w.isPending}
-              onClick={() => {
-                w.connect({ connector: c });
-                setOpen(false);
-              }}
-              className="group mb-2 flex w-full items-center justify-between rounded-[14px] border border-line bg-panel px-4 py-3.5 text-left transition-colors hover:border-accent/50 disabled:opacity-50"
-            >
-              <span className="text-[15px] font-semibold text-ink">
-                {LABEL[c.id] ?? c.name}
-              </span>
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                aria-hidden
-                className="text-muted transition-colors group-hover:text-accent"
-              >
-                <path
-                  d="M3 7h8M7.5 3.5L11 7l-3.5 3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-          ))}
+          <ConnectChoices w={w} close={() => setOpen(false)} />
           <p className="mt-3 text-[12px] leading-relaxed text-muted-2">
             We never ask for your seed phrase and never hold your funds. Every
             transaction is signed by you.
