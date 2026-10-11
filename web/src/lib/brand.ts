@@ -14,6 +14,6 @@ export const BRAND = {
   /** $QHOST on Robinhood Chain. */
   ca: "0x449d057b556dd73335ab99b390b574e579da8b7e",
   social: {
-    x: "https://x.com/qHOSTx",
+    x: "https://x.com/qhostworld",
   },
 } as const;
