@@ -9,6 +9,7 @@ import { TokenIcon } from "@/components/app/TokenIcon";
 import { TokenImage } from "@/components/app/TokenImage";
 import { KaratSwap } from "@/components/app/KaratSwap";
 import { CollectFees } from "@/components/q/CollectFees";
+import { QSafePanel } from "@/components/q/QSafePanel";
 import { RewardReceipt } from "@/components/app/RewardReceipt";
 import { KaratLaunchpadAbi, KaratTokenAbi } from "@/lib/abi";
 import { TradesFeed, SupplySplit } from "@/components/app/TradesFeed";
@@ -175,6 +176,7 @@ export default function TokenPage({ params }: { params: Promise<{ addr: string }
                   </Reveal>
                   <Reveal delay={0.25}>
               <CollectFees token={token} />
+              {market && <QSafePanel m={market} />}
                     <KaratSwap market={market} />
                   </Reveal>
                 </div>

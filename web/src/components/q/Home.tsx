@@ -12,6 +12,7 @@ import { useMarkets } from "@/lib/useMarkets";
 import { useVaultStats } from "@/lib/useVaults";
 import { useCanary } from "@/lib/useCanary";
 import { CA } from "./CA";
+import { useBurn } from "@/lib/useBurn";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -47,6 +48,7 @@ export function ClockStrip() {
   useEffect(() => { fetch("/api/watchtower").then((r) => r.json()).then(setWt).catch(() => {}); }, []);
   const m = useMarkets(60);
   const v = useVaultStats();
+  const burn = useBurn();
   const [scanned, setScanned] = useState(0);
   useEffect(() => { fetch("/api/stats").then((r) => r.json()).then((j) => setScanned(j.scanned ?? 0)).catch(() => {}); }, []);
   const target = wt?.target ?? Date.UTC(2034, 11, 31);
@@ -63,7 +65,7 @@ export function ClockStrip() {
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", }}>
           {[
             [<Odometer key="a" value={m.data?.length ?? 0} />, COPY.stats.coins, ""],
-            [<Odometer key="b" value={v.vaults} />, COPY.stats.vaults, ""],
+            [<Odometer key="b" value={burn.burned} />, "$QHOST burned", burn.loaded ? `${burn.pct.toFixed(2)} % of supply, at the dead address` : ""],
             [<Odometer key="c" value={v.eth} decimals={v.eth >= 100 ? 0 : 2} suffix=" ETH" />, COPY.stats.behind, COPY.stats.behindNote],
             [<Odometer key="d" value={scanned} />, COPY.stats.scanned, ""],
           ].map(([n, l, note], i) => (
