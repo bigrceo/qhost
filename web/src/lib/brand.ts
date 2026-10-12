@@ -13,6 +13,8 @@ export const BRAND = {
 
   /** $QHOST on Robinhood Chain. */
   ca: "0x449d057b556dd73335ab99b390b574e579da8b7e",
+  /** $QHOST on Solana. Empty until the Solana token exists: the site shows nothing for Solana before that. */
+  caSol: (process.env.NEXT_PUBLIC_SOL_CA ?? "").trim(),
   social: {
     x: "https://x.com/qhostworld",
   },
