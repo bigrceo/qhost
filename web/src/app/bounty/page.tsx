@@ -6,13 +6,13 @@ import { CanaryBird } from "@/components/q/CanaryBird";
 import { BOUNTY } from "@/lib/bounty";
 
 const RULES = [
-  ["The pot", "ETH sitting at one wallet on Robinhood Chain. Its public key is published below. Its private key does not exist anywhere: nobody ever generated one."],
+  ["The pot", "ETH sitting at one address, on Ethereum and on Robinhood Chain. Its public key is published below. Its private key does not exist anywhere: nobody ever generated one."],
   ["How to win", "Derive the private key from the public key and send the ETH wherever you want. No form, no permission, no claim process. If you can sign, it is yours."],
   ["Why nobody has the key", "The public key was not made from a private key. Its x coordinate is the hash of a sentence. Finding the key behind it is the exact problem a quantum computer is supposed to solve."],
   ["Add to it", "Anyone can send ETH to the address. It only ever goes in. The day it comes out, every elliptic-curve wallet has a problem."],
 ] as const;
 
-type Reading = { balance: string; nonce: number; claimed: boolean; checkedAt: number };
+type Reading = { balance: string; ethereum: string; robinhood: string; nonce: number; claimed: boolean; checkedAt: number };
 
 export default function BountyPage() {
   const [r, setR] = useState<Reading | null>(null);
@@ -43,7 +43,7 @@ export default function BountyPage() {
             <code className="mono" style={{ fontSize: 13, color: "var(--ink2)", wordBreak: "break-all" }}>{addr}</code>
             <button className="btn sm" onClick={copy}>{ok ? "copied" : "copy address"}</button>
           </div>
-          <p className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>Robinhood Chain only. ETH sent here cannot be taken back, by you or by us.</p>
+          <p className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>{r ? `${Number(r.ethereum).toFixed(4)} on Ethereum · ${Number(r.robinhood).toFixed(4)} on Robinhood Chain. ` : ""}ETH sent here cannot be taken back, by you or by us.</p>
         </div>
         <CanaryBird dead={claimed} />
       </div>
