@@ -27,7 +27,8 @@ const SWAP = parseAbiItem(
   "event Swap(bytes32 indexed id, address indexed sender, int128 amount0, int128 amount1, uint160 sqrtPriceX96, uint128 liquidity, int24 tick, uint24 fee)",
 );
 
-const CHUNK = 200_000n;
+// the chain's RPC accepts up to 10,000,000 blocks per eth_getLogs: two requests cover the whole history, not sixty
+const CHUNK = 9_500_000n;
 const ZERO = "0x0000000000000000000000000000000000000000";
 
 export const revalidate = 45;

@@ -27,7 +27,7 @@ const CLAIMED = parseAbiItem(
 
 /** Mesuré sur la chaîne : 0,102 s par bloc. */
 export const BLOCK_SECONDS = 0.102;
-const CHUNK = 200_000n;
+const CHUNK = 9_500_000n; // the RPC allows 10M blocks per eth_getLogs
 
 export const revalidate = 10;
 
