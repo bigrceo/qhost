@@ -28,8 +28,8 @@ export function CA({ compact = false }: { compact?: boolean }) {
     return (
       <>
         {list.map((r) => (
-          <button key={r.chain} className="ico" onClick={() => copy(r)} title={`${r.chain}: ${r.ca}`} aria-label={`Copy the ${r.chain} contract address`} style={{ width: "auto", padding: "0 12px", borderRadius: 99 }}>
-            {ok === r.chain ? "copied" : list.length > 1 ? (r.chain === "Solana" ? "CA · SOL" : "CA · RH") : "CA"}
+          <button key={r.chain} className="ico" onClick={() => copy(r)} title={`${r.chain}: ${r.ca}`} aria-label={`Copy the ${r.chain} contract address`} style={{ width: "auto", padding: "0 11px", borderRadius: 99, whiteSpace: "nowrap" }}>
+            {ok === r.chain ? "copied" : list.length > 1 ? (r.chain === "Solana" ? "SOL" : "RH") : "CA"}
           </button>
         ))}
       </>
