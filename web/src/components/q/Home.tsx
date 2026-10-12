@@ -65,7 +65,7 @@ export function ClockStrip() {
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", }}>
           {[
             [<Odometer key="a" value={m.data?.length ?? 0} />, COPY.stats.coins, ""],
-            [<Odometer key="b" value={burn.burned} />, "$QHOST burned", burn.loaded ? `${burn.pct.toFixed(2)} % of supply, at the dead address` : ""],
+            [<Odometer key="b" value={burn.burned} />, "$QHOST burned on Robinhood Chain", burn.loaded ? `${burn.pct.toFixed(2)} % of that supply, at the dead address` : ""],
             [<Odometer key="c" value={v.eth} decimals={v.eth >= 100 ? 0 : 2} suffix=" ETH" />, COPY.stats.behind, COPY.stats.behindNote],
             [<Odometer key="d" value={scanned} />, COPY.stats.scanned, ""],
           ].map(([n, l, note], i) => (

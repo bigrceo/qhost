@@ -75,7 +75,7 @@ export default function TechPage() {
             <h2 className="h-m">Contracts</h2>
             <p style={{ color: "var(--ink2)", fontSize: 15.5, lineHeight: 1.65, marginTop: 14 }}>Everything qHOST does on Robinhood Chain goes through these addresses. None of the qHOST contracts has an owner or an upgrade path. Read them, then decide.</p>
             <div className="ctab" style={{ marginTop: 16 }}>
-              {([["$QHOST", BRAND.ca], ["Launcher", Q.launcher], ["QVault", Q.vault], ["QIdentity", Q.identity], ["QBunker", Q.bunker], ["Canary", Q.canary], ["Launchpad engine", KARAT.launchpad], ["Swap router", KARAT.router]] as [string, string | undefined][]).filter(([, a]) => !!a).map(([n, a]) => (
+              {([["Launcher", Q.launcher], ["QVault", Q.vault], ["QIdentity", Q.identity], ["QBunker", Q.bunker], ["Canary", Q.canary], ["Launchpad engine", KARAT.launchpad], ["Swap router", KARAT.router]] as [string, string | undefined][]).filter(([, a]) => !!a).map(([n, a]) => (
                 <a key={n} href={`${CHAIN.explorer}/address/${a}`} target="_blank" rel="noreferrer"><b>{n}</b><span>{a} ↗</span></a>
               ))}
             </div>

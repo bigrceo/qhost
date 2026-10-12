@@ -3,10 +3,9 @@ import { useState } from "react";
 import { BRAND } from "@/lib/brand";
 
 type Row = { chain: string; ca: string; chart: string };
-/** One row per chain the token exists on. Solana only appears once its address is set. */
+/** The contract address shown on the site. Only the Solana token is displayed. */
 const rows = (): Row[] => {
   const r: Row[] = [];
-  if (BRAND.ca) r.push({ chain: "Robinhood Chain", ca: BRAND.ca, chart: `https://dexscreener.com/robinhood/${BRAND.ca}` });
   if (BRAND.caSol) r.push({ chain: "Solana", ca: BRAND.caSol, chart: `https://dexscreener.com/solana/${BRAND.caSol}` });
   return r;
 };
