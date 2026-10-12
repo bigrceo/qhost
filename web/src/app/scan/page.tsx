@@ -7,6 +7,7 @@ import { COPY } from "@/lib/content";
 import { Scramble } from "@/components/q/Scramble";
 import { ScoreRing } from "@/components/q/SafestCoins";
 import { Crack } from "@/components/q/Crack";
+import { isSolanaAddress, scanSolana, type SolScan } from "@/lib/solscan";
 
 type Scan = { address: string; isContract: boolean; eth: number; ethUsd: number; held: { symbol: string; amount: number; usd: number }[]; totalUsd: number; nonce: number; keyPublic: boolean; firstSigned: number | null; ageDays: number; score: number; verdict: string };
 
@@ -17,9 +18,15 @@ export default function ScanPage() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<Scan | null>(null);
+  const [sol, setSol] = useState<SolScan | null>(null);
   async function run(a = addr) {
-    setErr(""); setRes(null);
-    if (!isAddress(a)) { setErr("That is not a Robinhood Chain address."); return; }
+    setErr(""); setRes(null); setSol(null);
+    if (isSolanaAddress(a)) {
+      setBusy(true);
+      try { setSol(await scanSolana(a)); } catch { setErr("The Solana node did not answer. Try again in a few seconds."); } finally { setBusy(false); }
+      return;
+    }
+    if (!isAddress(a)) { setErr("That is not a Solana or Robinhood Chain address."); return; }
     setBusy(true);
     try {
       const r = await fetch(`/api/scan/${a}`); const j = await r.json().catch(() => ({ error: "The chain did not answer in time. Try again in a few seconds." }));
@@ -36,12 +43,33 @@ export default function ScanPage() {
           <Scramble as="h1" className="h-l" text="how exposed are you?" />
           <p className="lede" style={{ marginTop: 16 }}>{COPY.scan.lede}</p>
           <form style={{ display: "flex", gap: 10, marginTop: 24 }} onSubmit={(e) => { e.preventDefault(); run(); }}>
-            <input className="input mono" placeholder="0x… Robinhood Chain wallet address" value={addr} onChange={(e) => setAddr(e.target.value.trim())} />
+            <input className="input mono" placeholder="Solana or Robinhood Chain wallet address" value={addr} onChange={(e) => setAddr(e.target.value.trim())} />
             <button className="btn pri" disabled={busy}>{busy ? "reading…" : "Scan ⌕"}</button>
           </form>
           {address && !addr && <button className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 10, textDecoration: "underline" }} onClick={() => { setAddr(address); run(address); }}>scan my connected wallet</button>}
           <div className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 10 }}>a public address only. never a seed phrase, a private key or a vault backup.</div>
           {err && <div style={{ color: "var(--r)", marginTop: 14 }}>{err}</div>}
+          {sol && (
+            <div className="panel seal" style={{ padding: 26, marginTop: 28 }}>
+              <div style={{ display: "flex", gap: 18, alignItems: "center" }}>
+                <ScoreRing n={sol.score} size={72} />
+                <div style={{ minWidth: 0 }}>
+                  <div className="h-m" style={{ fontSize: 24 }}>{sol.score}/100 {sol.verdict}</div>
+                  <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 4, overflowWrap: "anywhere" }}>{sol.address} · Solana</div>
+                </div>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 14, marginTop: 24 }}>
+                {[["holds", `${sol.sol.toLocaleString("en-US", { maximumFractionDigits: 4 })} SOL`], ["at risk on q-day", `$${Math.round(sol.totalUsd).toLocaleString("en-US")}`], ["public key", "this address is the key itself"], ["first seen", sol.firstSeen ? `${new Date(sol.firstSeen).toLocaleDateString("en-US", { month: "short", year: "numeric" })}${sol.txsCapped ? " or earlier" : ""}` : "never used"], ["transactions", sol.txsCapped ? "1,000+" : String(sol.txs)]].map(([l, v]) => (
+                  <div key={l} className="panel2" style={{ padding: 14 }}><div className="label" style={{ textTransform: "none", letterSpacing: 0 }}>{l}</div><div className="mono" style={{ fontSize: 14, marginTop: 6 }}>{v}</div></div>
+                ))}
+              </div>
+              <p style={{ fontSize: 13.5, color: "var(--ink2)", marginTop: 20 }}>On Solana your address is your ed25519 public key. There is nothing to reveal later: it has been public since the first time anything was sent to it. On q-day, whoever derives the private key first can take what it holds.</p>
+              <p className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 8 }}>counts SOL only. token balances are not read yet, so the real exposure can be higher.</p>
+              <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
+                <a className="btn pri" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my Solana wallet is ${sol.score}/100 exposed on q-day according to @qhostworld. scan yours: https://qhost.world/scan`)}`}>Share my score</a>
+              </div>
+            </div>
+          )}
           {res && (
             <div className="panel seal" style={{ padding: 26, marginTop: 28 }}>
               <div style={{ display: "flex", gap: 18, alignItems: "center" }}>

@@ -135,7 +135,7 @@ export const COPY = {
     tabs: ["Safest", "Newest", "Market cap", "Wall of shame"],
   },
   scan: {
-    lede: "Paste any Robinhood Chain address. We read what it holds and how long its key has been public, then score how much a quantum computer could take on q-day.",
+    lede: "Paste any Solana or Robinhood Chain address. We read what it holds and how long its key has been public, then score how much a quantum computer could take on q-day.",
     tabs: ["Exposure scanner", "Crack a key"],
   },
   bunker: {
