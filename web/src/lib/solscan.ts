@@ -4,7 +4,7 @@
  * Reads the SOL balance and up to the latest 1,000 signatures; token balances are not read
  * (the public node refuses that query), which the result says plainly.
  */
-const RPC = "https://solana-rpc.publicnode.com";
+const RPCS = ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com", "https://solana.api.onfinality.io/public", "https://public.rpc.solanavibestation.com", "https://solana.leorpc.com/?api_key=FREE", "https://endpoints.omniatech.io/v1/sol/mainnet/public"];
 const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
 export function isSolanaAddress(a: string) {
@@ -15,10 +15,16 @@ export function isSolanaAddress(a: string) {
 }
 
 async function rpc<T>(method: string, params: unknown[]): Promise<T> {
-  const r = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(15_000) });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error.message ?? "Solana node error");
-  return j.result as T;
+  const errs: string[] = [];
+  for (const url of RPCS) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(12_000) });
+      const j = await r.json();
+      if (j.error) { errs.push(`${new URL(url).host}: ${String(j.error.message ?? "error").slice(0, 40)}`); continue; }
+      return j.result as T;
+    } catch (e) { errs.push(`${new URL(url).host}: ${e instanceof Error ? e.message.slice(0, 40) : "failed"}`); }
+  }
+  throw new Error(errs.join(" | "));
 }
 
 export type SolScan = { chain: "solana"; address: string; sol: number; solUsd: number; totalUsd: number; txs: number; txsCapped: boolean; firstSeen: number | null; ageDays: number; score: number; verdict: string };

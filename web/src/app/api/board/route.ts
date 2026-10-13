@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     rows.sort((a, b) => b.usd - a.usd);
     await kvSet(KEY, rows.slice(0, 100));
     return NextResponse.json({ ok: true, rank: rows.findIndex((r) => r.address === address) + 1 });
-  } catch {
-    return NextResponse.json({ ok: false, error: "The Solana node did not answer. Try again." }, { status: 503 });
+  } catch (e) {
+    return NextResponse.json({ ok: false, error: "The Solana node did not answer. Try again.", detail: e instanceof Error ? e.message.slice(0, 600) : "" }, { status: 503 });
   }
 }
