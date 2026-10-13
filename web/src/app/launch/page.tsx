@@ -129,6 +129,9 @@ export default function LaunchPage() {
           <Scramble as="h1" className="h-l" text="launch a coin." />
           <p className="lede" style={{ marginTop: 16 }}>Name, ticker, hold. {oneTx ? "One signature." : "Three signatures."} You pay in ETH, your coin goes live on Robinhood Chain paired against a tokenized stock.</p>
 
+          <div className="panel2" style={{ padding: "12px 16px", marginTop: 18, fontSize: 13.5, color: "var(--ink2)" }}>
+            <b style={{ color: "var(--ink)" }}>Two chains, on purpose.</b> Coins launched here go live on Robinhood Chain, paid in ETH, paired against tokenized stocks. $QHOST itself trades on Solana.
+          </div>
           {step === "done" && result ? (
             <div className="panel seal" style={{ padding: 28, marginTop: 28 }}>
               <div className="chip ice">live</div>
