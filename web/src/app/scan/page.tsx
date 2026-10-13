@@ -20,6 +20,7 @@ export default function ScanPage() {
   const [err, setErr] = useState("");
   const [res, setRes] = useState<Scan | null>(null);
   const [sol, setSol] = useState<SolScan | null>(null);
+  const [rank, setRank] = useState("");
   async function run(a = addr) {
     setErr(""); setRes(null); setSol(null);
     if (isSolanaAddress(a)) {
@@ -68,6 +69,7 @@ export default function ScanPage() {
               <p className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 8 }}>counts SOL only. token balances are not read yet, so the real exposure can be higher.</p>
               <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
                 <a className="btn pri" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my Solana wallet is ${sol.score}/100 exposed on q-day according to @qhostworld. scan yours: https://qhost.world/scan`)}`}>Share my score</a>
+                {process.env.NEXT_PUBLIC_BOARD === "1" && <button className="btn" onClick={async () => { setRank("adding…"); const r = await fetch("/api/board", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ address: sol.address }) }).then((x) => x.json()).catch(() => null); setRank(r?.ok ? `on the board, rank #${r.rank}` : "could not add it, try again"); }}>{rank || "Add to the leaderboard"}</button>}
                 <button className="btn" onClick={() => downloadScoreCard({ score: sol.score, verdict: sol.verdict, chain: "Solana", address: sol.address, holds: `${sol.sol.toLocaleString("en-US", { maximumFractionDigits: 2 })} SOL` })}>Download score card</button>
               </div>
             </div>
