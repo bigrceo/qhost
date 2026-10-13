@@ -8,6 +8,7 @@ import { Scramble } from "@/components/q/Scramble";
 import { ScoreRing } from "@/components/q/SafestCoins";
 import { Crack } from "@/components/q/Crack";
 import { isSolanaAddress, scanSolana, type SolScan } from "@/lib/solscan";
+import { downloadScoreCard } from "@/lib/scorecard";
 
 type Scan = { address: string; isContract: boolean; eth: number; ethUsd: number; held: { symbol: string; amount: number; usd: number }[]; totalUsd: number; nonce: number; keyPublic: boolean; firstSigned: number | null; ageDays: number; score: number; verdict: string };
 
@@ -67,6 +68,7 @@ export default function ScanPage() {
               <p className="mono" style={{ fontSize: 11.5, color: "var(--mute)", marginTop: 8 }}>counts SOL only. token balances are not read yet, so the real exposure can be higher.</p>
               <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
                 <a className="btn pri" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my Solana wallet is ${sol.score}/100 exposed on q-day according to @qhostworld. scan yours: https://qhost.world/scan`)}`}>Share my score</a>
+                <button className="btn" onClick={() => downloadScoreCard({ score: sol.score, verdict: sol.verdict, chain: "Solana", address: sol.address, holds: `${sol.sol.toLocaleString("en-US", { maximumFractionDigits: 2 })} SOL` })}>Download score card</button>
               </div>
             </div>
           )}
@@ -92,6 +94,7 @@ export default function ScanPage() {
               <div style={{ display: "flex", gap: 8, marginTop: 18, flexWrap: "wrap" }}>
                 <Link href="/bunker?tab=auto" className="btn pri">Arm auto-bunker →</Link>
                 <Link href="/bunker?tab=now" className="btn">Bunker mode ▣</Link>
+                <button className="btn" onClick={() => downloadScoreCard({ score: res.score, verdict: res.verdict, chain: "Robinhood Chain", address: res.address, holds: `${res.eth.toFixed(3)} ETH` })}>Download score card</button>
                 <a className="btn" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(`my wallet is ${res.score}/100 exposed on q-day according to @qHOSTx. scan yours: https://qhost.world/scan`)}`}>Share</a>
               </div>
             </div>
