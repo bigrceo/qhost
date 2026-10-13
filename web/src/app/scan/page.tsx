@@ -28,7 +28,7 @@ export default function ScanPage() {
       try { setSol(await scanSolana(a)); } catch { setErr("The Solana node did not answer. Try again in a few seconds."); } finally { setBusy(false); }
       return;
     }
-    if (!isAddress(a)) { setErr("That is not a Solana or Robinhood Chain address."); return; }
+    if (!isAddress(a)) { setErr("That is not a valid wallet address."); return; }
     setBusy(true);
     try {
       const r = await fetch(`/api/scan/${a}`); const j = await r.json().catch(() => ({ error: "The chain did not answer in time. Try again in a few seconds." }));
@@ -45,7 +45,7 @@ export default function ScanPage() {
           <Scramble as="h1" className="h-l" text="how exposed are you?" />
           <p className="lede" style={{ marginTop: 16 }}>{COPY.scan.lede}</p>
           <form style={{ display: "flex", gap: 10, marginTop: 24 }} onSubmit={(e) => { e.preventDefault(); run(); }}>
-            <input className="input mono" placeholder="Solana or Robinhood Chain wallet address" value={addr} onChange={(e) => setAddr(e.target.value.trim())} />
+            <input className="input mono" placeholder="Solana wallet address" value={addr} onChange={(e) => setAddr(e.target.value.trim())} />
             <button className="btn pri" disabled={busy}>{busy ? "reading…" : "Scan ⌕"}</button>
           </form>
           {address && !addr && <button className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 10, textDecoration: "underline" }} onClick={() => { setAddr(address); run(address); }}>scan my connected wallet</button>}

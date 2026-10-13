@@ -12,7 +12,6 @@ import { useMarkets } from "@/lib/useMarkets";
 import { useVaultStats } from "@/lib/useVaults";
 import { useCanary } from "@/lib/useCanary";
 import { CA } from "./CA";
-import { useBurn } from "@/lib/useBurn";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -40,12 +39,30 @@ export function Hero() {
 
 /* ---------- clock + stats ---------- */
 type WT = { target: number; lastMove: number; lastMoveAt: number };
+/** Where each part of qHOST lives, said once and plainly. */
+export function Chains() {
+  const cell = { padding: "22px 24px" } as const;
+  return (
+    <section style={{ borderTop: "1px solid var(--line)" }}>
+      <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
+        <div style={{ ...cell, paddingLeft: 0 }}>
+          <div className="label" style={{ color: "var(--ice)" }}>on Solana</div>
+          <div style={{ fontSize: 17, marginTop: 8 }}>$QHOST · wallet scanner · score cards</div>
+        </div>
+        <div style={{ ...cell, borderLeft: "1px solid var(--line)" }}>
+          <div className="label">on Robinhood Chain</div>
+          <div style={{ fontSize: 17, marginTop: 8, color: "var(--ink2)" }}>launchpad against tokenized stocks · vaults · bunker</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ClockStrip() {
   const [wt, setWt] = useState<WT | null>(null);
   useEffect(() => { fetch("/api/watchtower").then((r) => r.json()).then(setWt).catch(() => {}); }, []);
   const m = useMarkets(60);
   const v = useVaultStats();
-  const burn = useBurn();
   const [scanned, setScanned] = useState(0);
   useEffect(() => { fetch("/api/stats").then((r) => r.json()).then((j) => setScanned(j.scanned ?? 0)).catch(() => {}); }, []);
   const target = wt?.target ?? Date.UTC(2034, 11, 31);
@@ -62,7 +79,7 @@ export function ClockStrip() {
         <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", }}>
           {[
             [<Odometer key="a" value={m.data?.length ?? 0} />, COPY.stats.coins, ""],
-            [<Odometer key="b" value={burn.burned} />, "$QHOST burned on Robinhood Chain", burn.loaded ? `${burn.pct.toFixed(2)} % of that supply, at the dead address` : ""],
+            [<Odometer key="b" value={v.vaults} />, COPY.stats.vaults, ""],
             [<Odometer key="c" value={v.eth} decimals={v.eth >= 100 ? 0 : 2} suffix=" ETH" />, COPY.stats.behind, COPY.stats.behindNote],
             [<Odometer key="d" value={scanned} />, COPY.stats.scanned, ""],
           ].map(([n, l, note], i) => (

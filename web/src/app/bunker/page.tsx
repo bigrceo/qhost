@@ -42,6 +42,7 @@ function Bunker() {
           <Scramble as="h1" className="h-l" text="the bunker." />
           <p className="lede" style={{ marginTop: 16 }}>{COPY.bunker.lede}</p>
           {!isConnected && <div style={{ marginTop: 20, maxWidth: 220 }}><ConnectButton full /></div>}
+          <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>vaults live on Robinhood Chain and hold ETH and tokenized stocks.</div>
           {!Q_READY && <div className="chip amber" style={{ marginTop: 16 }}>vaults switch on once the vault contract is deployed</div>}
         </div>
         <div style={{ maxWidth: 300, justifySelf: "end" }}><QubitChip state="vault" size={300} /></div>

@@ -24,7 +24,7 @@ export const COPY = {
   story: [
     {
       h: "every address\nis a public key.",
-      p: "Your wallet's address is derived from its secp256k1 public key. The key itself goes on chain the first time you send anything. Today that's fine: going from the public key back to the private key would take classical computers longer than the age of the universe.",
+      p: "On Solana, your wallet's address is its ed25519 public key. It's on chain the moment you receive anything. Today that's fine: going from the public key back to the private key would take classical computers longer than the age of the universe.",
       state: "idle",
       tag: "public key: visible",
     },
@@ -42,7 +42,7 @@ export const COPY = {
     },
     {
       h: "unless it's in a vault.",
-      p: "A qHOST vault has no elliptic-curve key at all. Its ETH and its stocks only move with a Winternitz signature, which rests on keccak-256 alone. Shor's algorithm doesn't apply to hashes.",
+      p: "A qHOST vault has no elliptic-curve key at all. What's inside only moves with a Winternitz signature, which rests on keccak-256 alone. Shor's algorithm doesn't apply to hashes.",
       state: "vault",
       tag: "winternitz vault",
     },
@@ -106,7 +106,7 @@ export const COPY = {
       { y: "2025", t: "Majorana 1", p: "Microsoft unveils a chip built on topological qubits, a new route to stable machines.", k: "closer" },
       { y: "2025", t: "Under a million", p: "A new estimate says RSA-2048 could fall to under a million noisy qubits in under a week, down from 20 million in 2019.", k: "closer" },
       { y: "2025", t: "6,100 qubits", p: "Caltech holds 6,100 atom qubits in one array, the largest yet.", k: "closer" },
-      { y: "now", t: "qHOST on Robinhood Chain", p: "The first launchpad where every coin's dev fees can sit behind a quantum-resistant vault from the first block. Pools open against tokenized stocks.", k: "defense" },
+      { y: "now", t: "qHOST", p: "The first quantum-resistant launchpad. $QHOST trades on Solana; coins launch against tokenized stocks, with a dev vault behind hashes from the first block.", k: "defense" },
       { y: "?", t: "q-day", p: "The day a quantum computer can derive a wallet's private key from its public key. Nobody knows the date. The watchtower keeps an estimate.", k: "closer" },
     ],
   },
@@ -135,7 +135,7 @@ export const COPY = {
     tabs: ["Safest", "Newest", "Market cap", "Wall of shame"],
   },
   scan: {
-    lede: "Paste any Solana or Robinhood Chain address. We read what it holds and how long its key has been public, then score how much a quantum computer could take on q-day.",
+    lede: "Paste any Solana wallet address (Robinhood Chain works too). We read what it holds and how long its key has been public, then score how much a quantum computer could take on q-day.",
     tabs: ["Exposure scanner", "Crack a key"],
   },
   bunker: {

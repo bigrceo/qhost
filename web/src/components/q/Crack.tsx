@@ -41,7 +41,7 @@ export function Crack() {
   return (
     <div>
       <h1 className="h-l">crack a key.</h1>
-      <p className="lede" style={{ marginTop: 16 }}>A real attack on toy elliptic-curve keys (y² = x³ + 7, the same form as the curve behind every wallet on Robinhood Chain), over a field so small your laptop can walk it. Real keys are 2²⁵⁶ bigger. A quantum computer running Shor&apos;s algorithm doesn&apos;t care about the size.</p>
+      <p className="lede" style={{ marginTop: 16 }}>A real attack on toy elliptic-curve keys (y² = x³ + 7, the curve behind Bitcoin and Ethereum wallets; Solana uses a sibling curve with the same weakness), over a field so small your laptop can walk it. Real keys are 2²⁵⁶ bigger. A quantum computer running Shor&apos;s algorithm doesn&apos;t care about the size.</p>
       <div className="panel" style={{ padding: 24, marginTop: 24, display: "grid", gap: 16 }}>
         <div style={{ display: "flex", gap: 8 }}><button className="btn" onClick={make}>1. Make a wallet</button><button className="btn pri" disabled={!pub || running} onClick={crack}>{running ? "walking the curve…" : "2. Derive the private key"}</button></div>
         {pub && <div className="mono" style={{ fontSize: 13, display: "grid", gap: 6 }}>
