@@ -28,9 +28,6 @@ export function Hero() {
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
           <CA />
-          <div className="onchain">
-            on Robinhood Chain
-          </div>
         </div>
         <div>
           <QubitChip />
