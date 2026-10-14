@@ -4,6 +4,7 @@ export const NAV = [
   { label: "Launch", href: "/launch" },
   { label: "Coins", href: "/coins" },
   { label: "Scan", href: "/scan" },
+  { label: "Board", href: "/board" },
   { label: "Bunker", href: "/bunker" },
   { label: "Bounty", href: "/bounty" },
   { label: "Tech", href: "/tech" },

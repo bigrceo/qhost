@@ -2,6 +2,9 @@
 export type Update = { day: string; tag: "site" | "chain" | "fix"; title: string; body: string; href?: string };
 
 export const UPDATES: Update[] = [
+  { day: "Oct 14", tag: "site", title: "The q-day leaderboard", body: "Scan a Solana wallet, add it to the board, and see where it ranks by exposure. Every entry is re-scanned by the server, not typed in.", href: "/board" },
+  { day: "Oct 13", tag: "site", title: "Score card you can download", body: "Every scan now gives you an image of your score, ready to post.", href: "/scan" },
+  { day: "Oct 13", tag: "site", title: "Solana wallet scanner", body: "Paste any Solana address and see how exposed it is on q-day. No wallet connection, no signature.", href: "/scan" },
   { day: "Oct 12", tag: "site", title: "The quantum bounty", body: "A wallet whose public key is the hash of a sentence, so nobody ever had its private key. Derive it and the ETH is yours. Anyone can add to the pot.", href: "/bounty" },
   { day: "Oct 12", tag: "site", title: "Public ship log", body: "This page. Every change that goes live gets a line here, newest first.", href: "/updates" },
   { day: "Oct 12", tag: "site", title: "Holders and trades on every coin page", body: "The full holder list and trade history of each coin, rebuilt from the coin's own logs in your browser.", href: "/coins" },
