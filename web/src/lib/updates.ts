@@ -2,6 +2,7 @@
 export type Update = { day: string; tag: "site" | "chain" | "fix"; title: string; body: string; href?: string };
 
 export const UPDATES: Update[] = [
+  { day: "Oct 16", tag: "site", title: "Share links for every score", body: "Each scanned Solana wallet gets its own page, qhost.world/s/<address>. Paste it on X and the score card shows up in the post.", href: "/scan" },
   { day: "Oct 14", tag: "site", title: "The q-day leaderboard", body: "Scan a Solana wallet, add it to the board, and see where it ranks by exposure. Every entry is re-scanned by the server, not typed in.", href: "/board" },
   { day: "Oct 13", tag: "site", title: "Score card you can download", body: "Every scan now gives you an image of your score, ready to post.", href: "/scan" },
   { day: "Oct 13", tag: "site", title: "Solana wallet scanner", body: "Paste any Solana address and see how exposed it is on q-day. No wallet connection, no signature.", href: "/scan" },
