@@ -15,16 +15,15 @@ export const COPY = {
     label: "time to q-day: a headline-driven estimate, not a forecast.",
   },
   stats: {
-    coins: "coins launched",
-    vaults: "vaults open",
-    behind: "behind hash-based keys",
-    behindNote: "Read from the vault contract on chain",
-    scanned: "wallets scanned",
+    contracts: "verified contracts on Elysium",
+    chains: "keccak-256 hash chains per key",
+    bytes: "bytes in one signature",
+    canary: "on the canary, read live",
   },
   story: [
     {
-      h: "every address\nis a public key.",
-      p: "On Solana, your wallet's address is its ed25519 public key. It's on chain the moment you receive anything. Today that's fine: going from the public key back to the private key would take classical computers longer than the age of the universe.",
+      h: "every signature\nshows your public key.",
+      p: "On Elysium, as on every EVM chain, your address is a hash of a secp256k1 public key. The key itself goes on chain the first time you sign a transaction. Today that's fine: going from the public key back to the private key is out of reach for any classical computer.",
       state: "idle",
       tag: "public key: visible",
     },
@@ -36,7 +35,7 @@ export const COPY = {
     },
     {
       h: "then q-day.",
-      p: "A big enough quantum computer runs Shor's algorithm and derives the private key from the public one. Every wallet that ever signed is open. That's all of them.",
+      p: "A big enough quantum computer runs Shor's algorithm and derives the private key from the public one. Every wallet that ever signed is open. That is nearly all of them.",
       state: "qday",
       tag: "private key derived",
     },

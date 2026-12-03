@@ -311,3 +311,20 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 .label, .eyebrow { font-family: var(--font-geist), system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
 .lk { margin-left: 10px; color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff55; margin-right: 14px; white-space: nowrap; }
 .lk:hover { text-decoration-color: #fff; }
+
+/* hero CA line: bare text under a hairline, no box */
+.caline { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; max-width: 620px; }
+.caline code { font-family: var(--mono); font-size: 12.5px; color: var(--ink); overflow-wrap: anywhere; user-select: all; }
+/* proof rows and the scheme list */
+.prow { display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 20px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); transition: padding-left .3s var(--ease); }
+.prow:hover { padding-left: 10px; }
+.prow .pn { font-size: 44px; letter-spacing: -.05em; color: var(--mute); line-height: 1; }
+.prow b { display: block; font-weight: 500; font-size: clamp(20px, 2.4vw, 30px); letter-spacing: -.03em; }
+.prow em { display: block; font-style: normal; color: var(--mute); font-size: 14px; margin-top: 4px; }
+.prow .ph { font-family: var(--mono); font-size: 12.5px; color: var(--ice); white-space: nowrap; }
+.speclist > div { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink2); line-height: 1.55; }
+.speclist > div > b { font-weight: 500; color: var(--ink); font-size: 16px; }
+.speclist code { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.yn { gap: 56px; } .yn ul { font-size: 15.5px; gap: 14px; }
+.yn li { padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .prow { grid-template-columns: 36px minmax(0,1fr); } .prow .ph { grid-column: 2; } .prow .pn { font-size: 28px; } .speclist > div { grid-template-columns: 1fr; gap: 4px; } }

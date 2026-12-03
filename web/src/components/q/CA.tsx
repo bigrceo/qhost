@@ -21,7 +21,7 @@ async function copyText(text: string) {
 export function CA({ compact = false }: { compact?: boolean }) {
   const [ok, setOk] = useState("");
   const list = rows();
-  if (!list.length) return compact ? null : <div className="ca" style={{ marginTop: 22 }}><span className="ca-l" style={{ fontFamily: "inherit" }}>$QHOST</span><span style={{ fontSize: 13.5, color: "var(--ink2)" }}>CA posted on <a href="https://x.com/qhostworld" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>@qhostworld</a> at launch</span></div>;
+  if (!list.length) return compact ? null : <div className="caline"><span style={{ color: "var(--ice)" }}>$QHOST</span><span style={{ color: "var(--ink2)" }}>CA posted on <a href="https://x.com/qhostworld" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>@qhostworld</a> at launch</span></div>;
   const copy = async (r: Row) => { try { await copyText(r.ca); setOk(r.chain); setTimeout(() => setOk(""), 1400); } catch { /* clipboard blocked */ } };
   if (compact) {
     return (
@@ -37,8 +37,8 @@ export function CA({ compact = false }: { compact?: boolean }) {
   return (
     <div style={{ display: "grid", gap: 8, marginTop: 22 }}>
       {list.map((r) => (
-        <div className="ca" key={r.chain} style={{ marginTop: 0 }}>
-          <span className="ca-l" style={{ fontFamily: "inherit" }}>$QHOST on Elysium</span>
+        <div className="caline" key={r.chain} style={{ marginTop: 0 }}>
+          <span style={{ color: "var(--ice)" }}>$QHOST on Elysium</span>
           <code className="ca-a">{r.ca}</code>
           <button className="ca-b" onClick={() => copy(r)}>{ok === r.chain ? "copied" : "copy"}</button>
           <a className="ca-b" href={r.chart} target="_blank" rel="noreferrer">explorer ↗</a>

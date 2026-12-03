@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { COPY } from "@/lib/content";
 import { Scramble } from "./Scramble";
 import { FlipClock } from "./FlipClock";
@@ -8,8 +8,6 @@ import { Odometer } from "./Odometer";
 import { QubitChip, type ChipState } from "./QubitChip";
 import { Ledger } from "./Ledger";
 import { CanaryBird } from "./CanaryBird";
-import { useMarkets } from "@/lib/useMarkets";
-import { useVaultStats } from "@/lib/useVaults";
 import { CA } from "./CA";
 import { Coins } from "./Coins";
 import { useElyCanary } from "@/lib/useElyCanary";
@@ -72,10 +70,7 @@ export function Chains() {
 export function ClockStrip() {
   const [wt, setWt] = useState<WT | null>(null);
   useEffect(() => { fetch("/api/watchtower").then((r) => r.json()).then(setWt).catch(() => {}); }, []);
-  const m = useMarkets(60);
-  const v = useVaultStats();
-  const [scanned, setScanned] = useState(0);
-  useEffect(() => { fetch("/api/stats").then((r) => r.json()).then((j) => setScanned(j.scanned ?? 0)).catch(() => {}); }, []);
+  const c = useElyCanary();
   const target = wt?.target ?? Date.UTC(2034, 11, 31);
   return (
     <section style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", background: "#00000080" }}>
@@ -87,13 +82,14 @@ export function ClockStrip() {
         </div>
       </div>
       <div style={{ borderTop: "1px solid var(--line)" }}>
-        <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", }}>
-          {[
-            [<Odometer key="a" value={m.data?.length ?? 0} />, COPY.stats.coins, ""],
-            [<Odometer key="b" value={v.vaults} />, COPY.stats.vaults, ""],
-            [<Odometer key="c" value={v.eth} decimals={v.eth >= 100 ? 0 : 2} suffix=" ETH" />, COPY.stats.behind, COPY.stats.behindNote],
-            [<Odometer key="d" value={scanned} />, COPY.stats.scanned, ""],
-          ].map(([n, l, note], i) => (
+        <div className="wrap" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
+          {([
+            [<Odometer key="a" value={3} />, COPY.stats.contracts, ""],
+            [<Odometer key="b" value={34} />, COPY.stats.chains, ""],
+            [<Odometer key="c" value={816} />, COPY.stats.bytes, ""],
+            ...(Number(c.balance) > 0 ? [[<Odometer key="d" value={Number(c.balance)} decimals={2} suffix=" HYPE" />, COPY.stats.canary, ""]] : []),
+          ] as [React.ReactNode, string, string][]).map(([n, l, note], i) => (
+
             <div key={i} style={{ padding: "26px 0", borderLeft: i ? "1px solid var(--line)" : undefined, paddingLeft: i ? 22 : 0 }}>
               <div>{n}</div>
               <div style={{ fontSize: 13, color: "var(--mute)", marginTop: 6 }}>{l}</div>
