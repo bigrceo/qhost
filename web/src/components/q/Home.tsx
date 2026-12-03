@@ -10,8 +10,10 @@ import { Ledger } from "./Ledger";
 import { CanaryBird } from "./CanaryBird";
 import { useMarkets } from "@/lib/useMarkets";
 import { useVaultStats } from "@/lib/useVaults";
-import { useCanary } from "@/lib/useCanary";
 import { CA } from "./CA";
+import { Coins } from "./Coins";
+import { useElyCanary } from "@/lib/useElyCanary";
+import { ELY_Q, elyAddress } from "@/lib/elysium";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -23,7 +25,7 @@ export function Hero() {
           <Scramble as="h1" className="h-hero" text={COPY.hero.h1} />
           <p className="lede" style={{ marginTop: 28 }}>{COPY.hero.lede}</p>
           <div style={{ display: "flex", gap: 10, marginTop: 30, flexWrap: "wrap" }}>
-            <Link href="/launch" className="btn pri">{COPY.hero.cta1} →</Link>
+            <Link href="/elysium#vault" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
           <CA />
@@ -44,15 +46,23 @@ export function Chains() {
   const cell = { padding: "22px 24px" } as const;
   return (
     <section style={{ borderTop: "1px solid var(--line)" }}>
-      <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0 }}>
+      <div className="wrap chains3">
         <div style={{ ...cell, paddingLeft: 0 }}>
-          <div className="label" style={{ color: "var(--ice)" }}>on Solana</div>
-          <div style={{ fontSize: 17, marginTop: 8 }}>$QHOST · wallet scanner · score cards</div>
+          <div className="label" style={{ color: "var(--ice)" }}>on Elysium</div>
+          <div style={{ fontSize: 16, marginTop: 8 }}>vaults for HYPE and ERC-20s · bunker · funded canary</div>
         </div>
         <div style={{ ...cell, borderLeft: "1px solid var(--line)" }}>
           <div className="label">on Robinhood Chain</div>
-          <div style={{ fontSize: 17, marginTop: 8, color: "var(--ink2)" }}>launchpad against tokenized stocks · vaults · bunker</div>
+          <div style={{ fontSize: 16, marginTop: 8, color: "var(--ink2)" }}>launchpad against tokenized stocks · vaults · dev identity</div>
         </div>
+        <div style={{ ...cell, borderLeft: "1px solid var(--line)" }}>
+          <div className="label">for Solana</div>
+          <div style={{ fontSize: 16, marginTop: 8, color: "var(--ink2)" }}>wallet scanner · score cards · leaderboard. no contract of ours</div>
+        </div>
+      </div>
+      <div className="wrap" style={{ padding: "8px 0 34px" }}>
+        <div className="label" style={{ marginBottom: 12 }}>$QHOST, chain by chain</div>
+        <Coins />
       </div>
     </section>
   );
@@ -163,7 +173,7 @@ export function Spec() {
   const [t, setT] = useState(0);
   useEffect(() => { const id = setInterval(() => setT((x) => x + 1), 1800); return () => clearInterval(id); }, []);
   const tab = COPY.spec.tabs[k];
-  const c = useCanary();
+  const c = useElyCanary();
   return (
     <section className="sec" id="spec">
       <div className="wrap">
@@ -186,7 +196,7 @@ export function Spec() {
             <div className="panel2" style={{ padding: 24, display: "grid", alignContent: "center" }}>
               {k === 0 && <HashChain t={t} />}
               {k === 1 && <MerkleViz />}
-              {k === 2 && <div className="canary"><CanaryBird dead={!c.alive} /><div className="mono" style={{ fontSize: 12.5, color: "var(--ink2)" }}>holds <b style={{ color: "var(--ink)" }}>{c.balance} ETH</b><br />nonce {c.nonce} · checked {c.ago}</div></div>}
+              {k === 2 && <div className="canary"><CanaryBird dead={!c.alive} /><div className="mono" style={{ fontSize: 12.5, color: "var(--ink2)" }}>holds <b style={{ color: "var(--ink)" }}>{c.balance} HYPE</b><br />nonce {c.nonce} · checked {c.ago}</div></div>}
               {k === 3 && <div style={{ display: "grid", gap: 10 }}><div className="skel" style={{ height: 14, width: "70%" }} /><div className="skel" style={{ height: 14, width: "40%" }} /><div className="mono" style={{ fontSize: 12, color: "var(--ice)" }}>▣ sealed · 0 elliptic-curve keys behind this balance</div></div>}
             </div>
           </div>
@@ -198,8 +208,7 @@ export function Spec() {
 
 /* ---------- canary & bunker ---------- */
 export function CanarySection() {
-  const c = useCanary();
-  const v = useVaultStats();
+  const c = useElyCanary();
   return (
     <section className="sec" id="canary">
       <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 40, alignItems: "center" }}>
@@ -208,24 +217,24 @@ export function CanarySection() {
           <p className="lede" style={{ marginTop: 20 }}>{COPY.canary.p1}</p>
           <p className="lede" style={{ marginTop: 14 }}>{COPY.canary.p2}</p>
           <div style={{ display: "flex", gap: 10, marginTop: 24, flexWrap: "wrap" }}>
-            <Link href="/bunker?tab=auto" className="btn pri">{COPY.canary.cta1} →</Link>
-            <Link href="/bunker?tab=now" className="btn">{COPY.canary.cta2} ▣</Link>
+            <Link href="/elysium#canary" className="btn pri">{COPY.canary.cta1} →</Link>
+            <Link href="/elysium#vault" className="btn">{COPY.canary.cta2} ▣</Link>
           </div>
         </div>
         <div className="panel" style={{ padding: 28 }}>
           <div className="canary">
             <CanaryBird dead={!c.alive} />
             <div>
-              <h3 className="h-m" style={{ fontSize: 22, color: c.alive ? undefined : "var(--r)" }}>{c.alive ? COPY.canary.alive : COPY.canary.dead}</h3>
+              <h3 className="h-m" style={{ fontSize: 22, color: c.alive ? undefined : "var(--r)" }}>{!c.configured ? "Not deployed on Elysium yet." : c.alive ? COPY.canary.alive : COPY.canary.dead}</h3>
               <p style={{ color: "var(--ink2)", fontSize: 14, margin: "10px 0 0" }}>{COPY.canary.desc}</p>
             </div>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, marginTop: 22 }}>
-            {[[COPY.canary.holds, `${c.balance} ETH`], [COPY.canary.armed, String(v.armed)], [COPY.canary.checked, c.ago]].map(([l, x]) => (
+            {[[COPY.canary.holds, `${c.balance} HYPE`], [COPY.canary.armed, String(c.armed)], [COPY.canary.checked, c.ago]].map(([l, x]) => (
               <div key={l}><div className="label" style={{ textTransform: "none", letterSpacing: 0 }}>{l}</div><div className="mono" style={{ fontSize: 16, marginTop: 4 }}>{x}</div></div>
             ))}
           </div>
-          {c.address && <a className="mono" href={`https://robinhoodchain.blockscout.com/address/${c.address}`} target="_blank" rel="noreferrer" style={{ display: "block", marginTop: 16, fontSize: 11, color: "var(--mute)" }}>canary {c.address.slice(0, 10)}…{c.address.slice(-6)} ↗</a>}
+          {c.address && ELY_Q.canary && <a className="mono" href={elyAddress(c.address)} target="_blank" rel="noreferrer" style={{ display: "block", marginTop: 16, fontSize: 11, color: "var(--mute)" }}>canary {c.address.slice(0, 10)}…{c.address.slice(-6)} ↗</a>}
         </div>
       </div>
     </section>

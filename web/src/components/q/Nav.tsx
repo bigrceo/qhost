@@ -47,7 +47,7 @@ export function Footer() {
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <QMark size={20} />
           <span style={{ fontWeight: 700 }}>qHOST</span>
-          <span className="onchain" style={{ marginLeft: 10, marginTop: 0 }}>$QHOST on Solana</span>
+          <span className="onchain" style={{ marginLeft: 10, marginTop: 0 }}>vaults on Elysium and Robinhood Chain</span>
         </div>
         <nav style={{ display: "flex", gap: 18, fontSize: 13, color: "var(--mute)" }}>
           {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}

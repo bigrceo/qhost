@@ -42,7 +42,8 @@ function Bunker() {
           <Scramble as="h1" className="h-l" text="the bunker." />
           <p className="lede" style={{ marginTop: 16 }}>{COPY.bunker.lede}</p>
           {!isConnected && <div style={{ marginTop: 20, maxWidth: 220 }}><ConnectButton full /></div>}
-          <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>vaults live on Robinhood Chain and hold ETH and tokenized stocks.</div>
+          <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>this page talks to Robinhood Chain: ETH and tokenized stocks. for HYPE, <a href="/elysium#vault" style={{ textDecoration: "underline" }}>use the Elysium vault</a>.</div>
+          <div className="chip amber" style={{ marginTop: 12, height: "auto", padding: "6px 10px", whiteSpace: "normal", lineHeight: 1.4 }}>the Robinhood Chain canary was never funded: its baseline is 0, so the automatic trigger cannot fire here. vaults and bunker mode work. the funded canary is on Elysium.</div>
           {!Q_READY && <div className="chip amber" style={{ marginTop: 16 }}>vaults switch on once the vault contract is deployed</div>}
         </div>
         <div style={{ maxWidth: 300, justifySelf: "end" }}><QubitChip state="vault" size={300} /></div>
@@ -71,7 +72,7 @@ function Vaults() {
   const [tokenSel, setTokenSel] = useState<string>(ZERO);
   const [importText, setImportText] = useState("");
 
-  const vaults = useMemo(() => (k?.vaults ?? []).filter((v) => !v.spent), [k]);
+  const vaults = useMemo(() => (k?.vaults ?? []).filter((v) => !v.spent && !v.chain), [k]);
 
   useEffect(() => {
     if (!client || !Q.vault || vaults.length === 0) return;
@@ -190,7 +191,7 @@ function AutoBunker() {
     if (!client || !Q.bunker || !address) return; setBusy(true); setMsg("");
     try {
       const kr = ensureKeyring();
-      const v = kr.vaults.find((x) => !x.spent) ?? newVault(kr, "escape vault");
+      const v = kr.vaults.find((x) => !x.spent && !x.chain) ?? newVault(kr, "escape vault");
       for (const t of sel) {
         const a = await client.readContract({ address: t as Hex, abi: KaratTokenAbi, functionName: "allowance", args: [address, Q.bunker] });
         if (a < 2n ** 255n) { const h = await writeContractAsync({ address: t as Hex, abi: KaratTokenAbi, functionName: "approve", args: [Q.bunker, 2n ** 256n - 1n] }); await client.waitForTransactionReceipt({ hash: h }); }
@@ -264,7 +265,7 @@ function CanaryTab() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)", gap: 24 }}>
       <div className="panel" style={{ padding: 26 }}>
-        <div className="canary"><CanaryBird dead={!c.alive} /><div><h2 className="h-m" style={{ color: c.alive ? undefined : "var(--r)" }}>{c.alive ? COPY.canary.alive : COPY.canary.dead}</h2><p style={{ color: "var(--ink2)", fontSize: 14, margin: "8px 0 0" }}>{COPY.canary.desc}</p></div></div>
+        <div className="canary"><CanaryBird dead={!c.alive} /><div><h2 className="h-m" style={{ color: c.alive ? undefined : "var(--r)" }}>{Number(c.balance) === 0 ? "This canary holds nothing." : c.alive ? COPY.canary.alive : COPY.canary.dead}</h2><p style={{ color: "var(--ink2)", fontSize: 14, margin: "8px 0 0" }}>The Robinhood Chain canary is an address whose key was thrown away at creation. It was never funded and never signed, so its public key is not on chain and its baseline is 0. It cannot trip. The canary that holds funds, with a published public key, is on Elysium.</p></div></div>
         <div className="mono" style={{ fontSize: 12.5, marginTop: 20, display: "grid", gap: 6 }}>
           <div><span className="mute">address</span> {c.address ? <a href={`${CHAIN.explorer}/address/${c.address}`} target="_blank" rel="noreferrer">{c.address}</a> : "not configured yet"}</div>
           <div><span className="mute">holds</span> {c.balance} ETH</div>
@@ -274,8 +275,8 @@ function CanaryTab() {
       </div>
       <div className="panel" style={{ padding: 26, fontSize: 14, color: "var(--ink2)" }}>
         <div className="label">how the canary was made</div>
-        <p style={{ marginTop: 10 }}>A fresh secp256k1 key was generated in a process that printed only the address and exited. The private key was never written, logged or returned. Then the address was funded with ETH.</p>
-        <p>Only a quantum computer, or someone who somehow kept the key, could ever move that ETH. A signature from the canary is a serious signal, but the signal alone does not establish how the key was obtained. Treat it as an operational tripwire, not conclusive proof of a quantum breakthrough.</p>
+        <p style={{ marginTop: 10 }}>A fresh secp256k1 key was generated in a process that printed only the address and exited. The private key was never written, logged or returned. The address has not been funded.</p>
+        <p>A signature from the canary is a serious signal, but the signal alone does not establish how the key was obtained. Treat it as an operational tripwire, not conclusive proof of a quantum breakthrough.</p>
         <p>The bunker contract reads the canary&apos;s balance directly. There is no server between the tripwire and your escape.</p>
       </div>
     </div>

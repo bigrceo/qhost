@@ -7,11 +7,11 @@ export const BRAND = {
   shortName: "qHOST",
   ticker: "QHOST",
   domain: process.env.NEXT_PUBLIC_DOMAIN ?? "qhost.world",
-  tagline: "the first quantum-resistant launchpad.",
+  tagline: "quantum-resistant vaults on Elysium.",
   description:
-    "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
+    "Vaults for HYPE and ERC-20s that open with a Winternitz one-time signature over keccak-256. No elliptic-curve key behind the balance. Verified contracts on Elysium, launchpad on Robinhood Chain.",
 
-  /** $QHOST on Robinhood Chain. */
+  /** $QHOST on Robinhood Chain, created October 10, 2026. */
   ca: "0x449d057b556dd73335ab99b390b574e579da8b7e",
   /** $QHOST on Solana. Empty until the Solana token exists: the site shows nothing for Solana before that. */
   caSol: (process.env.NEXT_PUBLIC_SOL_CA ?? "").trim(),

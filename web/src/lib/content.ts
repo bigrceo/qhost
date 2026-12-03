@@ -4,15 +4,15 @@
  */
 export const COPY = {
   hero: {
-    h1: "the first quantum-resistant launchpad.",
+    h1: "quantum-resistant vaults on Elysium.",
     eyebrow: "go ghost before q-day.",
-    lede: "Every coin launches with a dev vault locked by hash-based signatures and a post-quantum identity on chain. Holders arm an auto-bunker that fires the moment the canary dies.",
-    cta1: "Launch a coin",
+    lede: "HYPE and ERC-20s behind a Winternitz one-time signature over keccak-256. No elliptic-curve key stands behind the balance. On Robinhood Chain, every coin launched here starts with the same vault.",
+    cta1: "Open a vault",
     cta2: "Scan your wallet",
     hint: "move your cursor over the qubits",
   },
   clock: {
-    label: "time to q-day, as the watchtower sees it. real news moves it.",
+    label: "time to q-day: a headline-driven estimate, not a forecast.",
   },
   stats: {
     coins: "coins launched",
@@ -53,8 +53,8 @@ export const COPY = {
     tabs: [
       {
         k: "Vaults",
-        h: "ETH behind a hash, not a curve.",
-        p: "A vault is a contract balance keyed by the hash of a Winternitz public key. To move its ETH or its stocks you reveal points along keccak-256 hash chains, set by the exact message you sign. There's no elliptic curve for Shor's algorithm to attack.",
+        h: "A balance behind a hash, not a curve.",
+        p: "A vault is a contract balance keyed by the hash of a Winternitz public key. To move what it holds you reveal points along keccak-256 hash chains, set by the exact message you sign. There's no elliptic curve for Shor's algorithm to attack.",
         bullets: ["34 chains × 255 steps", "192-bit chain values, ~2^96 against Grover", "one key, one signature, rest rolls to a fresh vault"],
       },
       {
@@ -66,26 +66,26 @@ export const COPY = {
       {
         k: "Canary",
         h: "The canary is alive.",
-        p: "ETH sits at a wallet whose private key was destroyed the moment it was made. It only ever receives. If its ETH ever moves, someone derived the key from the public one, and every armed auto-bunker fires at once.",
-        bullets: ["balance checked on chain, every block", "the trigger is a contract read, not a server", "anyone can pull the trigger once it drops"],
+        p: "HYPE sits on Elysium at a wallet whose public key is published and whose private key was never chosen: the key comes from the hash of a sentence. If that HYPE ever moves, someone derived a private key from a public one, and anyone can fire every armed bunker.",
+        bullets: ["balance compared to a baseline stored in the contract", "the trigger is a contract read, not a server", "anyone can pull the trigger once it drops"],
       },
       {
         k: "Bunker mode",
         h: "One hold, everything sealed.",
-        p: "One hold moves everything in your wallet, except a little for fees, into a brand new Winternitz vault in a single transaction. No elliptic-curve key stands behind it. Use it when the clock jumps, or just to sleep better.",
-        bullets: ["ETH and tokenized stocks, same vault", "the site locks down around you", "sealed until you sign a withdrawal"],
+        p: "On Robinhood Chain, one hold moves your tokenized stocks and your ETH, except a little for fees, into a brand new Winternitz vault. No elliptic-curve key stands behind it. On Elysium you deposit HYPE into a vault directly.",
+        bullets: ["ETH and tokenized stocks, same vault", "one approval per token, then one call", "sealed until you sign a withdrawal"],
       },
     ],
   },
   canary: {
     h: "the canary and\nthe bunker.",
-    p1: "The canary is ETH at a wallet whose key was destroyed the day it was made. No normal computer can ever move it. If it moves, someone derived a private key from a public one.",
-    p2: "Arm an auto-bunker today and your escape waits, approved and unsent. When the canary dies, it fires, and your stocks move into a hash-locked vault. Or go in now with bunker mode: one hold, everything sealed.",
-    cta1: "Arm auto-bunker",
-    cta2: "Bunker mode",
+    p1: "The canary is HYPE at a wallet nobody has the key to. Its public key is published; its private key was never chosen. If the balance drops, someone derived a private key from a public one.",
+    p2: "Arm the bunker and your escape waits, approved and unsent. Once the canary is dead, anyone can fire it, and your tokens move into the hash-locked vault you named. Nowhere else.",
+    cta1: "See the canary",
+    cta2: "Open a vault",
     alive: "The canary is alive.",
     dead: "The canary is dead.",
-    desc: "ETH at a wallet whose private key was destroyed when it was made. Only a quantum computer, or someone who kept the key, could ever move it.",
+    desc: "HYPE on Elysium at a wallet whose private key was never chosen. Only someone who derives it from the public key could move it.",
     holds: "holds",
     armed: "escapes armed",
     checked: "checked",
@@ -100,19 +100,19 @@ export const COPY = {
       { y: "2019", t: "Sycamore", p: "Google's 53 qubit chip finishes a task in minutes that it says a supercomputer would need thousands of years for.", k: "closer" },
       { y: "2021", t: "Eagle", p: "IBM crosses 100 qubits on one chip with Eagle, at 127.", k: "closer" },
       { y: "2023", t: "Condor", p: "IBM's Condor passes 1,000 qubits on a single processor.", k: "closer" },
-      { y: "2024", t: "Post-quantum standards", p: "NIST publishes its first post-quantum signature and encryption standards, including SLH-DSA, a hash-based signature like the one guarding qHOST vaults.", k: "defense" },
+      { y: "2024", t: "Post-quantum standards", p: "NIST publishes its first post-quantum signature and encryption standards, including SLH-DSA, a hash-based signature. qHOST vaults use a simpler hash-based scheme, not that standard.", k: "defense" },
       { y: "2024", t: "AlphaQubit", p: "Google DeepMind's AI decodes quantum errors better than the best hand-built methods. AI is now helping build the machine.", k: "ai" },
       { y: "2024", t: "Willow", p: "Google's 105 qubit Willow chip shows errors falling as the code grows, the threshold the field chased for decades.", k: "closer" },
       { y: "2025", t: "Majorana 1", p: "Microsoft unveils a chip built on topological qubits, a new route to stable machines.", k: "closer" },
       { y: "2025", t: "Under a million", p: "A new estimate says RSA-2048 could fall to under a million noisy qubits in under a week, down from 20 million in 2019.", k: "closer" },
       { y: "2025", t: "6,100 qubits", p: "Caltech holds 6,100 atom qubits in one array, the largest yet.", k: "closer" },
-      { y: "now", t: "qHOST", p: "The first quantum-resistant launchpad. $QHOST trades on Solana; coins launch against tokenized stocks, with a dev vault behind hashes from the first block.", k: "defense" },
+      { y: "now", t: "qHOST", p: "Hash-locked vaults on Robinhood Chain since October 11, 2026, and on Elysium. Coins launched here start with a dev vault behind a Winternitz key.", k: "defense" },
       { y: "?", t: "q-day", p: "The day a quantum computer can derive a wallet's private key from its public key. Nobody knows the date. The watchtower keeps an estimate.", k: "closer" },
     ],
   },
   watchtower: {
     h: "the watchtower",
-    p: "An AI agent reads the quantum computing wire around the clock. Every story that matters gets a line in the log, and real progress moves the q-day clock. Every launch, vault and sweep on qHOST lands here too.",
+    p: "A script reads four quantum computing news feeds every 15 minutes. Headlines are scored by keyword, and the strong ones move the q-day clock by a day. It is an estimate made from headlines, not a forecast. Launches and vault deposits on qHOST land in the same log.",
     cta: "Scan a wallet",
   },
   outro: {
@@ -122,7 +122,7 @@ export const COPY = {
     cta: "Launch a coin",
   },
   launch: {
-    lede: "Your coin goes live on Robinhood Chain, in a Karat pool paired against a tokenized stock. In the same flow it gets a quantum-resistant dev vault for its fees and a post-quantum identity for its dev, both written on chain.",
+    lede: "Your coin goes live on Robinhood Chain, in a Karat pool paired against a tokenized stock. In the same flow it gets a hash-locked dev vault for its fees and a post-quantum identity for its dev, both written on chain.",
     ships: [
       { t: "Karat pool", p: "the coin, its pool against a tokenized stock and your first buy" },
       { t: "winternitz dev vault", p: "a fresh hash-locked vault; creator fees sweep into it" },

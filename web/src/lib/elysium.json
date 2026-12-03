@@ -1,0 +1,14 @@
+{
+  "deployed": false,
+  "day": "",
+  "deployer": "0xC7452b241586942D5F2Dd7E1AC2A4C74a0558374",
+  "vault": "",
+  "identity": "",
+  "bunker": "",
+  "canary": "0x4811a2cBbf6EF7bC42A9B7BCd6Ee7dd4887f0715",
+  "canaryHype": "",
+  "deployBlock": "",
+  "verified": false,
+  "tx": { "canaryFund": "", "vault": "", "identity": "", "bunker": "", "deposit": "", "withdraw": "" },
+  "proof": { "vaultId": "", "amount": "", "withdrawGas": "", "replay": "" }
+}

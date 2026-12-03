@@ -8,7 +8,6 @@ type Item = { t: number; kind: "NEWS" | "ALRT" | "VAULT" | "LAUNCH" | "SWEEP"; t
 type Cache = { at: number; items: Item[]; shift: number; lastMove: number; lastMoveAt: number };
 
 const FEEDS = [
-  "https://news.google.com/rss/search?q=%22quantum+computing%22+OR+%22quantum+computer%22+OR+%22post-quantum%22&hl=en-US&gl=US&ceid=US:en",
   "https://www.bing.com/news/search?q=quantum+computing&format=rss",
   "https://thequantuminsider.com/feed/",
   "https://quantumzeitgeist.com/feed/",
@@ -26,9 +25,9 @@ function decode(s: string) {
 
 async function readWire(): Promise<Item[]> {
   const out: Item[] = [];
-  for (const url of FEEDS) {
+  await Promise.all(FEEDS.map(async (url) => {
     try {
-      const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; qhost-watchtower/1.0)", accept: "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(8000) });
+      const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; qhost-watchtower/1.0)", accept: "application/rss+xml, application/xml, text/xml, */*" }, signal: AbortSignal.timeout(4000) });
       const xml = await r.text();
       const items = xml.split("<item>").slice(1, 25);
       DEBUG[url] = `${r.status} ${items.length}`;
@@ -37,12 +36,13 @@ async function readWire(): Promise<Item[]> {
         const link = decode(pick(it, "link"));
         const date = Date.parse(pick(it, "pubDate")) || Date.now();
         if (!title || !link) continue;
+        if (!/^https?:\/\//.test(link)) continue;
         const source = decode(pick(it, "source")) || new URL(link).hostname.replace(/^www\./, "");
         const clean = title.replace(/\s+-\s+[^-]+$/, "").toLowerCase();
         out.push({ t: date, kind: "NEWS", text: clean, source, url: link, delta: scoreHeadline(title) || undefined });
       }
     } catch (e) { DEBUG[url] = `err ${e instanceof Error ? e.message : String(e)}`; }
-  }
+  }));
   const seen = new Set<string>();
   return out.filter((i) => { const k = i.text.slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => b.t - a.t);
 }

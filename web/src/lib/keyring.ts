@@ -11,7 +11,8 @@ import { keygen, identityTree, sign, sigToHex, type Secrets } from "./wots";
 
 const KEY = "qhost:keyring:v1";
 export type Keyring = { seed: Hex; nextVault: number; vaults: VaultRec[]; identities: Record<string, { seed: Hex; used: number[] }> };
-export type VaultRec = { index: number; vaultId: Hex; label?: string; createdAt: number; spent?: boolean; successorIndex?: number };
+/** `chain` is set for vaults opened on another chain than Robinhood (Elysium = 99901). A one-time key must never sign on two chains. */
+export type VaultRec = { index: number; vaultId: Hex; label?: string; createdAt: number; spent?: boolean; successorIndex?: number; chain?: number };
 
 const rand = (n: number) => { const b = new Uint8Array(n); crypto.getRandomValues(b); return b; };
 
@@ -33,10 +34,10 @@ export function vaultSecrets(k: Keyring, index: number): { secrets: Secrets; pkH
   return keygen(hexToBytes(k.seed), index);
 }
 /** Mint a fresh vault id (a fresh WOTS key). Nothing goes on chain until a deposit. */
-export function newVault(k: Keyring, label?: string): VaultRec {
+export function newVault(k: Keyring, label?: string, chain?: number): VaultRec {
   const index = k.nextVault;
   const { pkHash } = vaultSecrets(k, index);
-  const rec: VaultRec = { index, vaultId: pkHash, label, createdAt: Date.now() };
+  const rec: VaultRec = { index, vaultId: pkHash, label, createdAt: Date.now(), ...(chain ? { chain } : {}) };
   k.vaults.push(rec); k.nextVault = index + 1; saveKeyring(k);
   return rec;
 }
