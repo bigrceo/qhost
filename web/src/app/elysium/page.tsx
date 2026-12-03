@@ -4,6 +4,7 @@ import { Scramble } from "@/components/q/Scramble";
 import { ElyVault } from "@/components/q/ElyVault";
 import { ElyCanary } from "@/components/q/ElyCanary";
 import { Coins } from "@/components/q/Coins";
+import { CA } from "@/components/q/CA";
 import { ELY, ELY_Q, elyAddress, elyTx } from "@/lib/elysium";
 import { BOUNTY } from "@/lib/bounty";
 
@@ -34,19 +35,15 @@ export default function ElysiumPage() {
   const proofs = ([["canary funded", q.tx.canaryFund], ["QVault deployed", q.tx.vault], ["QIdentity deployed", q.tx.identity], ["QBunker deployed", q.tx.bunker], [`deposit ${q.proof.amount} HYPE into a vault`, q.tx.deposit], [`withdraw with a hash signature (${Number(q.proof.withdrawGas || 0).toLocaleString("en-US")} gas)`, q.tx.withdraw]] as [string, string][]).filter(([, h]) => !!h);
   return (
     <div className="wrap" style={{ padding: "48px 0 80px" }}>
-      <div className="eyebrow" style={{ marginBottom: 16 }}>elysium · chain id {ELY.id} · gas in HYPE</div>
-      <Scramble as="h1" className="h-l" text="qHOST on Elysium." />
-      <p className="lede" style={{ marginTop: 16, maxWidth: "60ch" }}>A vault for HYPE and ERC-20s that opens with a Winternitz one-time signature over keccak-256. No elliptic-curve key stands behind the balance, so there is no public key for Shor&apos;s algorithm to work on.</p>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
-        {q.deployed ? <span className="chip ice">deployed {q.day}</span> : <span className="chip amber">contracts not deployed yet</span>}
-        {q.verified && <span className="chip">source verified on the explorer</span>}
-        <span className="chip">no owner · no upgrade path</span>
-      </div>
-
-      <section id="coin" style={{ marginTop: 48 }}>
-        <h2 className="h-m">$QHOST, chain by chain</h2>
-        <div style={{ marginTop: 16 }}><Coins /></div>
-      </section>
+      <Scramble as="h1" className="h-l" text="Quantum-resistant vaults on Elysium." />
+      <p className="lede" style={{ marginTop: 16, maxWidth: "56ch" }}>Put HYPE in a vault that opens with a hash signature, not an elliptic-curve key. Nothing for a quantum computer to derive.</p>
+      {q.deployed && <p style={{ marginTop: 18, fontSize: 15, color: "var(--ink2)", lineHeight: 1.9, maxWidth: "70ch" }}>
+        Verified contracts: <a className="lk" href={elyAddress(q.vault!)} target="_blank" rel="noreferrer">QVault ↗</a> <a className="lk" href={elyAddress(q.identity!)} target="_blank" rel="noreferrer">QIdentity ↗</a> <a className="lk" href={elyAddress(q.bunker!)} target="_blank" rel="noreferrer">QBunker ↗</a><br />
+        Proof on chain, {q.day}: <a className="lk" href={elyTx(q.tx.deposit)} target="_blank" rel="noreferrer">deposit tx ↗</a> <a className="lk" href={elyTx(q.tx.withdraw)} target="_blank" rel="noreferrer">withdrawal with a hash signature ↗</a><br />
+        Same addresses as on Robinhood Chain since October. No owner, no upgrade path.
+      </p>}
+      <div style={{ maxWidth: 760 }}><CA /></div>
+      <div style={{ display: "flex", gap: 10, marginTop: 22 }}><a href="#vault" className="btn pri">Open a vault →</a><a href="#scheme" className="btn">How it works</a></div>
 
       <section id="vault" style={{ marginTop: 56 }}>
         <h2 className="h-m">Open a vault</h2>
@@ -122,6 +119,11 @@ cast call ${q.vault ?? "<QVault>"} "spent(bytes32)(bool)" ${q.proof.vaultId || "
 cast call ${q.bunker ?? "<QBunker>"} "canaryDead()(bool)" --rpc-url $RPC
 cast call ${q.bunker ?? "<QBunker>"} "baseline()(uint256)" --rpc-url $RPC
 cast balance ${BOUNTY.address} --rpc-url $RPC`}</pre>
+      </section>
+
+      <section id="coin" style={{ marginTop: 56 }}>
+        <h2 className="h-m" style={{ fontSize: 22 }}>Older $QHOST tokens</h2>
+        <div style={{ marginTop: 14 }}><Coins /></div>
       </section>
 
       <div style={{ display: "flex", gap: 10, marginTop: 40 }}><Link href="/tech" className="btn">Full write-up →</Link><Link href="/updates" className="btn">Ship log</Link></div>

@@ -306,3 +306,8 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 @media (max-width: 760px) { .coinrow, .spec > div { grid-template-columns: 1fr; gap: 6px; } .yn { grid-template-columns: 1fr; } }
 .chains3 { display: grid; grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .chains3 { grid-template-columns: 1fr; } .chains3 > div { border-left: 0 !important; padding-left: 0 !important; } }
+
+/* house rules: labels in the sans face, capitals; mono only for addresses and code */
+.label, .eyebrow { font-family: var(--font-geist), system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+.lk { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #ffffff55; margin-right: 14px; white-space: nowrap; }
+.lk:hover { text-decoration-color: #fff; }

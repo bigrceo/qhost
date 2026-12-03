@@ -60,10 +60,7 @@ export function Chains() {
           <div style={{ fontSize: 16, marginTop: 8, color: "var(--ink2)" }}>wallet scanner · score cards · leaderboard. no contract of ours</div>
         </div>
       </div>
-      <div className="wrap" style={{ padding: "8px 0 34px" }}>
-        <div className="label" style={{ marginBottom: 12 }}>$QHOST, chain by chain</div>
-        <Coins />
-      </div>
+
     </section>
   );
 }
@@ -239,6 +236,11 @@ export function CanarySection() {
       </div>
     </section>
   );
+}
+
+/* ---------- the older coins, stated at the bottom ---------- */
+export function OlderCoins() {
+  return <section style={{ borderTop: "1px solid var(--line)", padding: "34px 0" }}><div className="wrap"><div className="label" style={{ marginBottom: 12 }}>Older $QHOST tokens</div><Coins /></div></section>;
 }
 
 /* ---------- outro ---------- */

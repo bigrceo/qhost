@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ConnectButton } from "@/components/app/ConnectButton";
-import { NAV } from "@/lib/nav";
+import { NAV, NAV_MORE } from "@/lib/nav";
 import { BRAND } from "@/lib/brand";
 import { CA } from "./CA";
 
@@ -22,7 +22,7 @@ export function Nav() {
   return (
     <header className="nav">
       <div className="wrap in">
-        <Link href="/" className="brand"><QMark /> <span>qHOST</span></Link>
+        <Link href="/" className="brand" aria-label="qHOST home"><QMark size={26} /></Link>
         <nav className="links">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={path === n.href ? "on" : ""}>{n.label}</Link>
@@ -49,8 +49,8 @@ export function Footer() {
           <span style={{ fontWeight: 700 }}>qHOST</span>
           <span className="onchain" style={{ marginLeft: 10, marginTop: 0 }}>vaults on Elysium and Robinhood Chain</span>
         </div>
-        <nav style={{ display: "flex", gap: 18, fontSize: 13, color: "var(--mute)" }}>
-          {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
+        <nav style={{ display: "flex", gap: 18, fontSize: 13, color: "var(--mute)", flexWrap: "wrap" }}>
+          {[...NAV, ...NAV_MORE].map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
           <a href={BRAND.social.x} target="_blank" rel="noreferrer">X</a>
         </nav>
         <p className="mono" style={{ fontSize: 11.5, color: "var(--mute)", width: "100%", margin: 0 }}>

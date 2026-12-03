@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import { ELY_CA, elyAddress } from "@/lib/elysium";
 
 type Row = { chain: string; ca: string; chart: string };
@@ -22,7 +21,7 @@ async function copyText(text: string) {
 export function CA({ compact = false }: { compact?: boolean }) {
   const [ok, setOk] = useState("");
   const list = rows();
-  if (!list.length) return compact ? null : <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 22 }}>$QHOST on Elysium: no contract address yet. <Link href="/elysium#coin" style={{ color: "var(--ink2)", textDecoration: "underline" }}>all three coins, chain by chain →</Link></div>;
+  if (!list.length) return compact ? null : <div className="ca" style={{ marginTop: 22 }}><span className="ca-l" style={{ fontFamily: "inherit" }}>$QHOST</span><span style={{ fontSize: 13.5, color: "var(--ink2)" }}>CA posted on <a href="https://x.com/qhostworld" target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>@qhostworld</a> at launch</span></div>;
   const copy = async (r: Row) => { try { await copyText(r.ca); setOk(r.chain); setTimeout(() => setOk(""), 1400); } catch { /* clipboard blocked */ } };
   if (compact) {
     return (
@@ -39,13 +38,13 @@ export function CA({ compact = false }: { compact?: boolean }) {
     <div style={{ display: "grid", gap: 8, marginTop: 22 }}>
       {list.map((r) => (
         <div className="ca" key={r.chain} style={{ marginTop: 0 }}>
-          <span className="ca-l">$QHOST{list.length > 1 ? ` · ${r.chain}` : ""}</span>
+          <span className="ca-l" style={{ fontFamily: "inherit" }}>$QHOST on Elysium</span>
           <code className="ca-a">{r.ca}</code>
           <button className="ca-b" onClick={() => copy(r)}>{ok === r.chain ? "copied" : "copy"}</button>
           <a className="ca-b" href={r.chart} target="_blank" rel="noreferrer">explorer ↗</a>
         </div>
       ))}
-      <Link href="/elysium#coin" className="mono" style={{ fontSize: 12, color: "var(--mute)" }}>only one contract address on Elysium. the Robinhood Chain and Solana coins are listed here →</Link>
+      <span style={{ fontSize: 12, color: "var(--mute)" }}>the only $QHOST contract address on Elysium.</span>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Hero, Chains, ClockStrip, Story, Spec, CanarySection, Outro } from "@/components/q/Home";
+import { Hero, Chains, ClockStrip, Story, Spec, CanarySection, Outro, OlderCoins } from "@/components/q/Home";
 import { SafestCoins } from "@/components/q/SafestCoins";
 import { LiveCoins } from "@/components/q/LiveCoins";
 import { Timeline } from "@/components/q/Timeline";
@@ -18,6 +18,7 @@ export default function Page() {
       <Timeline />
       <Watchtower />
       <Outro />
+      <OlderCoins />
     </>
   );
 }

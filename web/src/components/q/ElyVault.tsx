@@ -87,7 +87,7 @@ export function ElyVault() {
       {!acct ? (
         <div><button className="btn pri" onClick={connect}>Connect wallet on Elysium</button></div>
       ) : (
-        <div className="mono" style={{ fontSize: 12, color: "var(--mute)" }}>connected {acct.slice(0, 8)}…{acct.slice(-4)} · this wallet only pays gas. it cannot open a vault.</div>
+        <div style={{ fontSize: 12.5, color: "var(--mute)" }}>connected {acct.slice(0, 8)}…{acct.slice(-4)} · this wallet only pays gas. it cannot open a vault.</div>
       )}
       {vaults.map((v) => {
         const b = bal[v.vaultId];
@@ -99,7 +99,7 @@ export function ElyVault() {
               <input className="input mono" style={{ width: 110, height: 38 }} value={amt} onChange={(e) => setAmt(e.target.value)} aria-label="amount in HYPE" />
               <button className="btn sm pri" disabled={!acct || busy === v.vaultId} onClick={() => deposit(v)}>Deposit HYPE</button>
               {b !== undefined && b > 0n && <button className="btn sm" disabled={!acct || busy === v.vaultId} onClick={() => withdraw(v, b)}>Withdraw all</button>}
-              {busy === v.vaultId && <span className="mono" style={{ fontSize: 12, color: "var(--mute)" }}>waiting for the chain…</span>}
+              {busy === v.vaultId && <span style={{ fontSize: 12, color: "var(--mute)" }}>waiting for the chain…</span>}
             </div>
           </div>
         );
@@ -108,8 +108,8 @@ export function ElyVault() {
         <button className="btn sm" onClick={() => { newVault(ensureKeyring(), "elysium vault", ELY.id); }}>Open a vault</button>
         {vaults.length > 0 && <button className="btn sm" onClick={backup}>Download backup</button>}
       </div>
-      {msg && <div className="mono" style={{ fontSize: 12.5, color: "var(--ice)" }}>{msg.text} {msg.tx && <a href={elyTx(msg.tx)} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>tx ↗</a>}</div>}
-      <p className="mono" style={{ fontSize: 11, color: "var(--mute)", margin: 0 }}>the vault key is made in this browser and stays in it. download the backup before you deposit: lose it and the HYPE cannot be recovered by anyone.</p>
+      {msg && <div style={{ fontSize: 13, color: "var(--ice)" }}>{msg.text} {msg.tx && <a href={elyTx(msg.tx)} target="_blank" rel="noreferrer" style={{ textDecoration: "underline" }}>tx ↗</a>}</div>}
+      <p style={{ fontSize: 12, color: "var(--mute)", margin: 0 }}>The vault key is made in this browser and stays in it. Download the backup before you deposit: lose it and the HYPE cannot be recovered by anyone.</p>
     </div>
   );
 }

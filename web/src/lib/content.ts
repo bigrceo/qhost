@@ -6,7 +6,7 @@ export const COPY = {
   hero: {
     h1: "quantum-resistant vaults on Elysium.",
     eyebrow: "go ghost before q-day.",
-    lede: "HYPE and ERC-20s behind a Winternitz one-time signature over keccak-256. No elliptic-curve key stands behind the balance. On Robinhood Chain, every coin launched here starts with the same vault.",
+    lede: "Put HYPE in a vault that opens with a hash signature, not an elliptic-curve key. Verified contracts, live since October on Robinhood Chain, now on Elysium.",
     cta1: "Open a vault",
     cta2: "Scan your wallet",
     hint: "move your cursor over the qubits",
