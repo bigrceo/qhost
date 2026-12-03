@@ -25,7 +25,7 @@ export function Hero() {
           <Scramble as="h1" className="h-hero" text={COPY.hero.h1} />
           <p className="lede" style={{ marginTop: 28 }}>{COPY.hero.lede}</p>
           <div style={{ display: "flex", gap: 10, marginTop: 30, flexWrap: "wrap" }}>
-            <Link href="/elysium#vault" className="btn pri">{COPY.hero.cta1} →</Link>
+            <Link href="/#vault" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
           <CA />
@@ -214,8 +214,8 @@ export function CanarySection() {
           <p className="lede" style={{ marginTop: 20 }}>{COPY.canary.p1}</p>
           <p className="lede" style={{ marginTop: 14 }}>{COPY.canary.p2}</p>
           <div style={{ display: "flex", gap: 10, marginTop: 24, flexWrap: "wrap" }}>
-            <Link href="/elysium#canary" className="btn pri">{COPY.canary.cta1} →</Link>
-            <Link href="/elysium#vault" className="btn">{COPY.canary.cta2} ▣</Link>
+            <Link href="/#canary" className="btn pri">{COPY.canary.cta1} →</Link>
+            <Link href="/#vault" className="btn">{COPY.canary.cta2} ▣</Link>
           </div>
         </div>
         <div className="panel" style={{ padding: 28 }}>

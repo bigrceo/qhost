@@ -77,7 +77,7 @@ export default function TechPage() {
           <section id="contracts">
             <h2 className="h-m">Contracts</h2>
             <p style={{ color: "var(--ink2)", fontSize: 15.5, lineHeight: 1.65, marginTop: 14 }}>None of the qHOST contracts has an owner or an upgrade path. Read them, then decide.</p>
-            {ELY_Q.vault && <><div className="label" style={{ marginTop: 20 }}>Elysium (99901) · <Link href="/elysium" style={{ textDecoration: "underline" }}>proof transactions</Link></div>
+            {ELY_Q.vault && <><div className="label" style={{ marginTop: 20 }}>Elysium (99901) · <Link href="/" style={{ textDecoration: "underline" }}>proof transactions</Link></div>
             <div className="ctab" style={{ marginTop: 10 }}>
               {([["QVault", ELY_Q.vault], ["QIdentity", ELY_Q.identity], ["QBunker", ELY_Q.bunker], ["Canary", ELY_Q.canary]] as [string, string | undefined][]).filter(([, a]) => !!a).map(([n, a]) => (
                 <a key={n} href={elyAddress(a!)} target="_blank" rel="noreferrer"><b>{n}</b><span>{a} ↗</span></a>

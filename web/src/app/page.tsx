@@ -1,23 +1,14 @@
-import { Hero, Chains, ClockStrip, Story, Spec, CanarySection, Outro, OlderCoins } from "@/components/q/Home";
-import { SafestCoins } from "@/components/q/SafestCoins";
-import { LiveCoins } from "@/components/q/LiveCoins";
+import { ClockStrip, Story, OlderCoins } from "@/components/q/Home";
 import { Timeline } from "@/components/q/Timeline";
-import { Watchtower } from "@/components/q/Watchtower";
+import { ElysiumBody } from "@/components/q/ElysiumBody";
 
 export default function Page() {
   return (
     <>
-      <Hero />
-      <Chains />
+      <ElysiumBody />
       <ClockStrip />
-      <LiveCoins />
       <Story />
-      <Spec />
-      <CanarySection />
-      <SafestCoins />
       <Timeline />
-      <Watchtower />
-      <Outro />
       <OlderCoins />
     </>
   );

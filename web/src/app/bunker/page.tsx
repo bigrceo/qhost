@@ -42,7 +42,7 @@ function Bunker() {
           <Scramble as="h1" className="h-l" text="the bunker." />
           <p className="lede" style={{ marginTop: 16 }}>{COPY.bunker.lede}</p>
           {!isConnected && <div style={{ marginTop: 20, maxWidth: 220 }}><ConnectButton full /></div>}
-          <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>this page talks to Robinhood Chain: ETH and tokenized stocks. for HYPE, <a href="/elysium#vault" style={{ textDecoration: "underline" }}>use the Elysium vault</a>.</div>
+          <div className="mono" style={{ fontSize: 12, color: "var(--mute)", marginTop: 12 }}>this page talks to Robinhood Chain: ETH and tokenized stocks. for HYPE, <a href="/#vault" style={{ textDecoration: "underline" }}>use the Elysium vault</a>.</div>
           <div className="chip amber" style={{ marginTop: 12, height: "auto", padding: "6px 10px", whiteSpace: "normal", lineHeight: 1.4 }}>the Robinhood Chain canary was never funded: its baseline is 0, so the automatic trigger cannot fire here. vaults and bunker mode work. the funded canary is on Elysium.</div>
           {!Q_READY && <div className="chip amber" style={{ marginTop: 16 }}>vaults switch on once the vault contract is deployed</div>}
         </div>
