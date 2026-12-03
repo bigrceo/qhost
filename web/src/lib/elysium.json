@@ -1,14 +1,26 @@
 {
-  "deployed": false,
-  "day": "",
+  "deployed": true,
+  "day": "December 3, 2026",
   "deployer": "0xC7452b241586942D5F2Dd7E1AC2A4C74a0558374",
-  "vault": "",
-  "identity": "",
-  "bunker": "",
+  "vault": "0x8da9aba2029d2650b84d9523d6332ae0129a7cc0",
+  "identity": "0x35349769d7f01ca5976ad6c1b34a2d2fc9a78c44",
+  "bunker": "0x1e66a6b2d4c6ea759895316f53be68202c5e055e",
   "canary": "0x4811a2cBbf6EF7bC42A9B7BCd6Ee7dd4887f0715",
-  "canaryHype": "",
-  "deployBlock": "",
-  "verified": false,
-  "tx": { "canaryFund": "", "vault": "", "identity": "", "bunker": "", "deposit": "", "withdraw": "" },
-  "proof": { "vaultId": "", "amount": "", "withdrawGas": "", "replay": "" }
+  "canaryHype": "0.02",
+  "deployBlock": "16481865",
+  "verified": true,
+  "tx": {
+    "canaryFund": "0xe0e0d5022509245f0f40d73a9b1491b70e1c0778ec45409b6690b68146e94e2c",
+    "vault": "0x1fc5f88582afbd21e1a17769d81f74ff68b9d68531ec438921d57586e6cb3b34",
+    "identity": "0xabab43112dd1e18af671a3dffcfbb36ad6ede5ef39140033bb24df176e70fe6d",
+    "bunker": "0x5eb0f980ec58e05889f2d88792a86a1c6e4d1fcba005d512506b19a4dd1ba7d2",
+    "deposit": "0x2efd158097afe97846c10db7c861c5c198c88c8a94121e36ed6f9c12cca977fa",
+    "withdraw": "0x8a34e9bf83dffaa9b0e11fb26526dd6dbe98305d02bb30eea4cfaec21af32c42"
+  },
+  "proof": {
+    "vaultId": "0x1ef7df70a42ae54b304dd85dc184055f45608ffe2d0e6ed69b2e5f02500898dd",
+    "amount": "0.01",
+    "withdrawGas": "523677",
+    "replay": "rejected"
+  }
 }

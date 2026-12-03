@@ -2,6 +2,10 @@
 export type Update = { day: string; tag: "site" | "chain" | "fix"; title: string; body: string; href?: string };
 
 export const UPDATES: Update[] = [
+  { day: "Dec 3", tag: "chain", title: "Vaults on Elysium", body: "QVault, QIdentity and QBunker are deployed and verified on Elysium, at the same addresses as on Robinhood Chain. One deposit and one withdrawal with a hash signature are on chain as proof.", href: "/elysium#proof" },
+  { day: "Dec 3", tag: "chain", title: "A canary that holds funds", body: "The Elysium canary is the bounty wallet: public key published, no private key ever chosen, 0.02 HYPE on it.", href: "/elysium#canary" },
+  { day: "Dec 3", tag: "site", title: "Every coin, chain by chain", body: "The homepage lists $QHOST on Elysium, Robinhood Chain and Solana with their addresses. Three separate tokens, no bridge.", href: "/elysium#coin" },
+  { day: "Dec 3", tag: "fix", title: "Corrected what the site said", body: "The Robinhood Chain canary was never funded and the watchtower is a keyword script, not an AI agent. The site now says so. Nothing shipped between Oct 16 and today.", href: "/tech#canary" },
   { day: "Oct 16", tag: "site", title: "Share links for every score", body: "Each scanned Solana wallet gets its own page, qhost.world/s/<address>. Paste it on X and the score card shows up in the post.", href: "/scan" },
   { day: "Oct 14", tag: "site", title: "The q-day leaderboard", body: "Scan a Solana wallet, add it to the board, and see where it ranks by exposure. Every entry is re-scanned by the server, not typed in.", href: "/board" },
   { day: "Oct 13", tag: "site", title: "Score card you can download", body: "Every scan now gives you an image of your score, ready to post.", href: "/scan" },
