@@ -332,3 +332,11 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 /* the dot field sits on the page itself, so no section background can hide it */
 body { background-color: var(--bg); background-image: radial-gradient(#ffffff30 1.1px, transparent 1.7px); background-size: 26px 26px; background-attachment: fixed; }
 .q-bg { display: none; }
+
+/* hero: the whole block sits in the first screen, centred under the nav */
+.hero { min-height: calc(100svh - 56px); display: flex; align-items: center; padding: 20px 0 28px; }
+.hero-in { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 40px; align-items: center; }
+.hero-h { font-size: clamp(38px, min(5.2vw, 9.2vh), 84px); }
+.hero-chip { max-width: min(100%, 46vh); justify-self: center; width: 100%; }
+.hero .caline { margin-top: 18px; padding-top: 14px; }
+@media (max-width: 860px) { .hero { align-items: flex-start; padding-top: 28px; } .hero-in { grid-template-columns: 1fr; gap: 28px; } .hero-chip { max-width: 300px; } }

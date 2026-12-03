@@ -17,29 +17,29 @@ import BUYBACKS from "@/lib/buybacks.json";
 /* ---------- hero ---------- */
 export function Hero() {
   return (
-    <section className="sec" style={{ paddingTop: "clamp(48px, 8vw, 110px)", minHeight: "calc(100vh - 56px)", display: "flex", alignItems: "center" }}>
-      <div className="wrap" style={{ display: "grid", gridTemplateColumns: "minmax(0,1.1fr) minmax(0,.9fr)", gap: 40, alignItems: "center" }}>
+    <section className="hero">
+      <div className="wrap hero-in">
         <div>
-          <div className="eyebrow" style={{ marginBottom: 18 }}>{COPY.hero.eyebrow}</div>
-          <Scramble as="h1" className="h-hero" text={COPY.hero.h1} />
-          <p className="lede" style={{ marginTop: 28 }}>{COPY.hero.lede}</p>
-          <div style={{ display: "flex", gap: 10, marginTop: 30, flexWrap: "wrap" }}>
+          <div className="eyebrow" style={{ marginBottom: 14 }}>{COPY.hero.eyebrow}</div>
+          <Scramble as="h1" className="h-hero hero-h" text={COPY.hero.h1} />
+          <p className="lede" style={{ marginTop: 18 }}>{COPY.hero.lede}</p>
+          <div style={{ display: "flex", gap: 10, marginTop: 22, flexWrap: "wrap" }}>
             <Link href="/#vault" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
-          {ELY_Q.deployed && <p style={{ marginTop: 24, fontSize: 13.5, color: "var(--mute)", lineHeight: 2 }}>
+          <CA />
+          <p style={{ marginTop: 10, fontSize: 13.5, color: "var(--mute)", lineHeight: 1.7, maxWidth: 620 }}>
+            {BUYBACKS.buybacks.length ? "creator fees buy back $Qhost and lock it in a qHOST vault, daily." : "creator fees will buy back $Qhost and lock it in a qHOST vault, daily."}<a className="lk" href="#buybacks">buybacks ↗</a>
+          </p>
+          {ELY_Q.deployed && <p style={{ marginTop: 12, fontSize: 13.5, color: "var(--mute)", lineHeight: 1.9 }}>
             verified contracts <a className="lk" href={elyAddress(ELY_Q.vault!)} target="_blank" rel="noreferrer">QVault ↗</a><a className="lk" href={elyAddress(ELY_Q.identity!)} target="_blank" rel="noreferrer">QIdentity ↗</a><a className="lk" href={elyAddress(ELY_Q.bunker!)} target="_blank" rel="noreferrer">QBunker ↗</a><br />
             proof on chain <a className="lk" href={elyTx(ELY_Q.tx.deposit)} target="_blank" rel="noreferrer">deposit tx ↗</a><a className="lk" href={elyTx(ELY_Q.tx.withdraw)} target="_blank" rel="noreferrer">withdrawal with a hash signature ↗</a><br />
             open source <a className="lk" href="https://github.com/bigrceo/qhost" target="_blank" rel="noreferrer">github.com/bigrceo/qhost ↗</a>
           </p>}
-          <CA />
-          <p style={{ marginTop: 14, fontSize: 13.5, color: "var(--mute)", lineHeight: 1.7, maxWidth: 620 }}>
-            {BUYBACKS.buybacks.length ? "creator fees buy back $Qhost and lock it in a qHOST vault, daily." : "creator fees will buy back $Qhost and lock it in a qHOST vault, daily."}<a className="lk" href="#buybacks">buybacks ↗</a>
-          </p>
         </div>
-        <div>
+        <div className="hero-chip">
           <QubitChip />
-          <div className="eyebrow" style={{ textAlign: "center", marginTop: 18 }}>{COPY.hero.hint}</div>
+          <div className="eyebrow" style={{ textAlign: "center", marginTop: 14 }}>{COPY.hero.hint}</div>
         </div>
       </div>
     </section>
