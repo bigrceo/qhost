@@ -38,13 +38,13 @@ export function CA({ compact = false }: { compact?: boolean }) {
     <div style={{ display: "grid", gap: 8, marginTop: 22 }}>
       {list.map((r) => (
         <div className="caline" key={r.chain} style={{ marginTop: 0 }}>
-          <span style={{ color: "var(--ice)" }}>$QHOST on Elysium</span>
+          <span style={{ color: "var(--ice)" }}>$Qhost on Elysium</span>
           <code className="ca-a">{r.ca}</code>
           <button className="ca-b" onClick={() => copy(r)}>{ok === r.chain ? "copied" : "copy"}</button>
           <a className="ca-b" href={r.chart} target="_blank" rel="noreferrer">explorer ↗</a>
         </div>
       ))}
-      <span style={{ fontSize: 12, color: "var(--mute)" }}>the only $QHOST contract address on Elysium.</span>
+      <span style={{ fontSize: 12, color: "var(--mute)" }}>the only $Qhost contract address on Elysium.</span>
     </div>
   );
 }

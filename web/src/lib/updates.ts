@@ -2,6 +2,7 @@
 export type Update = { day: string; tag: "site" | "chain" | "fix"; title: string; body: string; href?: string };
 
 export const UPDATES: Update[] = [
+  { day: "Dec 3", tag: "site", title: "Source code is public", body: "Contracts, tests, the in-browser signer and this site are on GitHub, with the history since October 10.", href: "https://github.com/bigrceo/qhost" },
   { day: "Dec 3", tag: "chain", title: "Vaults on Elysium", body: "QVault, QIdentity and QBunker are deployed and verified on Elysium, at the same addresses as on Robinhood Chain. One deposit and one withdrawal with a hash signature are on chain as proof.", href: "/#proof" },
   { day: "Dec 3", tag: "chain", title: "A canary that holds funds", body: "The Elysium canary is the bounty wallet: public key published, no private key ever chosen, 0.02 HYPE on it.", href: "/#canary" },
   { day: "Dec 3", tag: "site", title: "Every coin, chain by chain", body: "The homepage lists $QHOST on Elysium, Robinhood Chain and Solana with their addresses. Three separate tokens, no bridge.", href: "/#coin" },

@@ -1,11 +1,11 @@
 import type { ChipState } from "./QubitChip";
 
 const ROWS = [
-  ["recv 12.0 SOL", "archived"],
-  ["swap 3.1 SOL → $WIF", "archived"],
-  ["send 1.5 SOL", "archived"],
-  ["recv 40 SOL", "archived"],
-  ["swap 8 SOL → $BONK", "archived"],
+  ["recv 12.0 HYPE", "archived"],
+  ["swap 3.1 HYPE → kHYPE", "archived"],
+  ["send 1.5 HYPE", "archived"],
+  ["recv 40 HYPE", "archived"],
+  ["swap 8 HYPE → USDC", "archived"],
   ["claim fees", "archived"],
 ];
 const GL = "▖▗▘▝▚▞░▒▓█<>=+*%$#@/\\|01";
@@ -17,8 +17,8 @@ export function Ledger({ state, tag }: { state: ChipState; tag: string }) {
   const cls = state === "recorded" ? "rec" : state === "qday" ? "red" : state === "vault" ? "lock" : "";
   return (
     <div className={`ledger ${cls}`}>
-      <div className="top"><span>7xKX…gAsU</span><b className="chip" style={{ height: 22 }}>{tag}</b></div>
-      <div className="amt">{state === "vault" ? <span className="scr">{scr(10, 3)}</span> : "412.80 SOL"}</div>
+      <div className="top"><span>0x7a3F…c41E</span><b className="chip" style={{ height: 22 }}>{tag}</b></div>
+      <div className="amt">{state === "vault" ? <span className="scr">{scr(10, 3)}</span> : "412.80 HYPE"}</div>
       {rows.map(([a, b], i) => (
         <div className="row" key={i}>
           <span>{state === "vault" ? <span className="scr">{scr(a.length, i + 1)}</span> : a}</span>

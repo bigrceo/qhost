@@ -12,6 +12,7 @@ import { CA } from "./CA";
 import { Coins } from "./Coins";
 import { useElyCanary } from "@/lib/useElyCanary";
 import { ELY_Q, elyAddress, elyTx } from "@/lib/elysium";
+import BUYBACKS from "@/lib/buybacks.json";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -28,9 +29,13 @@ export function Hero() {
           </div>
           {ELY_Q.deployed && <p style={{ marginTop: 24, fontSize: 13.5, color: "var(--mute)", lineHeight: 2 }}>
             verified contracts <a className="lk" href={elyAddress(ELY_Q.vault!)} target="_blank" rel="noreferrer">QVault ↗</a><a className="lk" href={elyAddress(ELY_Q.identity!)} target="_blank" rel="noreferrer">QIdentity ↗</a><a className="lk" href={elyAddress(ELY_Q.bunker!)} target="_blank" rel="noreferrer">QBunker ↗</a><br />
-            proof on chain <a className="lk" href={elyTx(ELY_Q.tx.deposit)} target="_blank" rel="noreferrer">deposit tx ↗</a><a className="lk" href={elyTx(ELY_Q.tx.withdraw)} target="_blank" rel="noreferrer">withdrawal with a hash signature ↗</a>
+            proof on chain <a className="lk" href={elyTx(ELY_Q.tx.deposit)} target="_blank" rel="noreferrer">deposit tx ↗</a><a className="lk" href={elyTx(ELY_Q.tx.withdraw)} target="_blank" rel="noreferrer">withdrawal with a hash signature ↗</a><br />
+            open source <a className="lk" href="https://github.com/bigrceo/qhost" target="_blank" rel="noreferrer">github.com/bigrceo/qhost ↗</a>
           </p>}
           <CA />
+          <p style={{ marginTop: 14, fontSize: 13.5, color: "var(--mute)", lineHeight: 1.7, maxWidth: 620 }}>
+            {BUYBACKS.buybacks.length ? "creator fees buy back $Qhost and lock it in a qHOST vault, daily." : "creator fees will buy back $Qhost and lock it in a qHOST vault, daily."}<a className="lk" href="#buybacks">buybacks ↗</a>
+          </p>
         </div>
         <div>
           <QubitChip />

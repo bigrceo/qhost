@@ -42,9 +42,9 @@ input, textarea, select { font: inherit; color: inherit; }
 }
 .q-bg::after {
   content: ""; position: absolute; inset: 0;
-  background-image: radial-gradient(#ffffff14 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 75%);
+  /* an even field of dots over the whole page, like the desk */
+  background-image: radial-gradient(#ffffff2e 1.1px, transparent 1.6px);
+  background-size: 26px 26px;
 }
 .q-stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .7; }
 
@@ -328,3 +328,7 @@ textarea.input { height: auto; padding: 12px 14px; min-height: 92px; resize: ver
 .yn { gap: 56px; } .yn ul { font-size: 15.5px; gap: 14px; }
 .yn li { padding-top: 14px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .prow { grid-template-columns: 36px minmax(0,1fr); } .prow .ph { grid-column: 2; } .prow .pn { font-size: 28px; } .speclist > div { grid-template-columns: 1fr; gap: 4px; } }
+
+/* the dot field sits on the page itself, so no section background can hide it */
+body { background-color: var(--bg); background-image: radial-gradient(#ffffff30 1.1px, transparent 1.7px); background-size: 26px 26px; background-attachment: fixed; }
+.q-bg { display: none; }

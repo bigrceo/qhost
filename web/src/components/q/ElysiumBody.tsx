@@ -4,6 +4,9 @@ import { QubitChip } from "@/components/q/QubitChip";
 import { ElyVault } from "@/components/q/ElyVault";
 import { ELY, ELY_Q, elyAddress, elyTx } from "@/lib/elysium";
 import { BOUNTY } from "@/lib/bounty";
+import BUYBACKS from "@/lib/buybacks.json";
+
+type Buyback = { day: string; tx: string; note?: string };
 
 const SPEC: [string, React.ReactNode][] = [
   ["Scheme", <>Winternitz one-time signature, parameter <code>w = 256</code>: one hash chain per byte of the message.</>],
@@ -56,6 +59,20 @@ export function ElysiumBody() {
           </div>
         </section>
       )}
+
+      <section className="sec" id="buybacks" style={{ borderBottom: "1px solid var(--line)" }}>
+        <div className="wrap">
+          <Scramble as="h2" className="h-l" text="buybacks." />
+          <P>The creator fees that Montra pays on $Qhost trades are used to buy $Qhost on the market. What is bought goes into a qHOST vault. Every buyback is listed here with its transaction.</P>
+          <div className="speclist" style={{ marginTop: 28 }}>
+            <div><b>Creator wallet</b><span>The wallet that created the coin on Montra. <a className="lk" style={{ marginLeft: 0 }} href={elyAddress(BUYBACKS.creator)} target="_blank" rel="noreferrer"><code>{BUYBACKS.creator}</code> ↗</a></span></div>
+            <div><b>Vault</b><span>{BUYBACKS.vaultId ? <code>{BUYBACKS.vaultId}</code> : "The vault id is published here with the first buyback. Its balance can then be read from QVault by anyone."}</span></div>
+            {(BUYBACKS.buybacks as Buyback[]).length === 0
+              ? <div><b>Buybacks</b><span>First buyback within 24 hours of launch.</span></div>
+              : (BUYBACKS.buybacks as Buyback[]).map((b) => <div key={b.tx}><b>{b.day}</b><span>{b.note ? b.note + " " : ""}<a className="lk" style={{ marginLeft: 0 }} href={elyTx(b.tx)} target="_blank" rel="noreferrer"><code>{b.tx.slice(0, 12)}…{b.tx.slice(-8)}</code> ↗</a></span></div>)}
+          </div>
+        </div>
+      </section>
 
       <section className="sec" id="scheme">
         <div className="wrap">

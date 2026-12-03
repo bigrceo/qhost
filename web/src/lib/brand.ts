@@ -17,5 +17,6 @@ export const BRAND = {
   caSol: (process.env.NEXT_PUBLIC_SOL_CA ?? "").trim(),
   social: {
     x: "https://x.com/qhostworld",
+    github: "https://github.com/bigrceo/qhost",
   },
 } as const;
