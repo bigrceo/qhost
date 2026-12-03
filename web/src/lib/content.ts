@@ -4,9 +4,9 @@
  */
 export const COPY = {
   hero: {
-    h1: "quantum-resistant vaults on Elysium.",
+    h1: "Quantum-resistant vaults on Elysium.",
     eyebrow: "go ghost before q-day.",
-    lede: "Put HYPE in a vault that opens with a hash signature, not an elliptic-curve key. Verified contracts, live since October on Robinhood Chain, now on Elysium.",
+    lede: "Put HYPE in a vault that opens with a hash signature, not an elliptic-curve key. Nothing for a quantum computer to derive.",
     cta1: "Open a vault",
     cta2: "Scan your wallet",
     hint: "move your cursor over the qubits",

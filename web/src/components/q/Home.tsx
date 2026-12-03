@@ -13,7 +13,7 @@ import { useVaultStats } from "@/lib/useVaults";
 import { CA } from "./CA";
 import { Coins } from "./Coins";
 import { useElyCanary } from "@/lib/useElyCanary";
-import { ELY_Q, elyAddress } from "@/lib/elysium";
+import { ELY_Q, elyAddress, elyTx } from "@/lib/elysium";
 
 /* ---------- hero ---------- */
 export function Hero() {
@@ -28,6 +28,10 @@ export function Hero() {
             <Link href="/#vault" className="btn pri">{COPY.hero.cta1} →</Link>
             <Link href="/scan" className="btn">{COPY.hero.cta2} ⌕</Link>
           </div>
+          {ELY_Q.deployed && <p style={{ marginTop: 24, fontSize: 13.5, color: "var(--mute)", lineHeight: 2 }}>
+            verified contracts <a className="lk" href={elyAddress(ELY_Q.vault!)} target="_blank" rel="noreferrer">QVault ↗</a><a className="lk" href={elyAddress(ELY_Q.identity!)} target="_blank" rel="noreferrer">QIdentity ↗</a><a className="lk" href={elyAddress(ELY_Q.bunker!)} target="_blank" rel="noreferrer">QBunker ↗</a><br />
+            proof on chain <a className="lk" href={elyTx(ELY_Q.tx.deposit)} target="_blank" rel="noreferrer">deposit tx ↗</a><a className="lk" href={elyTx(ELY_Q.tx.withdraw)} target="_blank" rel="noreferrer">withdrawal with a hash signature ↗</a>
+          </p>}
           <CA />
         </div>
         <div>
